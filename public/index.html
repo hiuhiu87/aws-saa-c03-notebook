@@ -5,8 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" name="viewport"/>
 <title>AWS SAA-C03 — Sổ tay Kiến trúc &amp; Dịch vụ</title>
-<link href="/assets/site.css" rel="stylesheet"/>
-<link href="https://aws.trongle.tech/" rel="canonical"/><link href="https://aws.trongle.tech/" hreflang="vi" rel="alternate"/><link href="https://aws.trongle.tech/en/" hreflang="en" rel="alternate"/></head>
+<link href="/assets/site.css?v=378fa74596" rel="stylesheet"/>
+<link href="/assets/study.css?v=f162d0dbcb" rel="stylesheet"/>
+<link href="/assets/extras.css?v=c54ccbae11" rel="stylesheet"/>
+<link href="/assets/theme.css?v=49ded64c4f" rel="stylesheet"/>
+<meta content="#F7F8FB" name="theme-color"/>
+<link href="/manifest.webmanifest" rel="manifest"/>
+<link href="/assets/icons/app-icon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/icons/app-192.png" rel="apple-touch-icon"/>
+<script src="/assets/theme-init.js?v=a4ba4dbb88"></script>
+<link href="https://aws.trongle.tech/" rel="canonical"/><link href="https://aws.trongle.tech/" hreflang="vi" rel="alternate"/><link href="https://aws.trongle.tech/en/" hreflang="en" rel="alternate"/><script type="importmap">{"imports":{"/assets/analytics.mjs":"/assets/analytics.mjs?v=87c270a8c8","/assets/app.mjs":"/assets/app.mjs?v=109d8904b8","/assets/catalog.mjs":"/assets/catalog.mjs?v=5cbd6e02ff","/assets/deck-core.mjs":"/assets/deck-core.mjs?v=1e4bda9fd4","/assets/deck.mjs":"/assets/deck.mjs?v=ceece05fd6","/assets/dom.mjs":"/assets/dom.mjs?v=d34be81a18","/assets/exam-core.mjs":"/assets/exam-core.mjs?v=9db4672b17","/assets/exam.mjs":"/assets/exam.mjs?v=504cdd7c2a","/assets/glossary-core.mjs":"/assets/glossary-core.mjs?v=4755f81532","/assets/glossary-data.mjs":"/assets/glossary-data.mjs?v=83b97bc899","/assets/glossary.mjs":"/assets/glossary.mjs?v=bfc81b661a","/assets/home-hub.mjs":"/assets/home-hub.mjs?v=2733b3ac06","/assets/i18n-extra.mjs":"/assets/i18n-extra.mjs?v=5d2326f34c","/assets/i18n.mjs":"/assets/i18n.mjs?v=fb4eac4630","/assets/learning-path.mjs":"/assets/learning-path.mjs?v=fcd68c8a11","/assets/lessons.mjs":"/assets/lessons.mjs?v=086ed4dc9c","/assets/navigation.mjs":"/assets/navigation.mjs?v=09b5571574","/assets/progress.mjs":"/assets/progress.mjs?v=1aa300a79f","/assets/pwa.mjs":"/assets/pwa.mjs?v=bb5fda780d","/assets/recall.mjs":"/assets/recall.mjs?v=5fc1c29cb9","/assets/review-hub.mjs":"/assets/review-hub.mjs?v=de7ccc9892","/assets/review-session.mjs":"/assets/review-session.mjs?v=cbb0a4dbce","/assets/review.mjs":"/assets/review.mjs?v=a6b1019b5b","/assets/scenario-bank.mjs":"/assets/scenario-bank.mjs?v=a9fda975e9","/assets/scenarios-a.mjs":"/assets/scenarios-a.mjs?v=893df2d94e","/assets/scenarios-b.mjs":"/assets/scenarios-b.mjs?v=d63704c031","/assets/search-core.mjs":"/assets/search-core.mjs?v=435eefb29f","/assets/search.mjs":"/assets/search.mjs?v=97df3b80d6","/assets/session-core.mjs":"/assets/session-core.mjs?v=808527f6ce","/assets/shortcuts.mjs":"/assets/shortcuts.mjs?v=55a066bebc","/assets/srs.mjs":"/assets/srs.mjs?v=3738c6d324","/assets/study-nav.mjs":"/assets/study-nav.mjs?v=b9ecd3ca7e","/assets/study-state.mjs":"/assets/study-state.mjs?v=e06de13acc","/assets/study-store.mjs":"/assets/study-store.mjs?v=74aa638b57","/assets/theme.mjs":"/assets/theme.mjs?v=22784a9764"}}</script>
+</head>
 <body>
 <header class="top">
 <div class="topbar">
@@ -19,8 +28,10 @@
 </button>
 <nav aria-label="Trang" class="page-tabs">
 <a aria-current="page" href="/">Trang chính</a>
+<a href="#/review">Ôn tập</a>
 </nav>
 <nav aria-label="Ngôn ngữ" class="language-switch"><a data-language="vi" href="/" lang="vi">Tiếng Việt</a><a data-language="en" href="/en/" lang="en">English</a></nav><div class="topbar-spacer"></div>
+<a class="review-btn" href="#/review" id="reviewBtn" title="Ôn tập"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="16" x="4" y="6"></rect><path d="M8 3h10a2 2 0 0 1 2 2v10"></path><path d="m9 13 2 2 4-4"></path></svg><span>Ôn tập</span></a>
 <button aria-label="Tìm kiếm" id="searchBtn" title="Tìm kiếm trên mọi dịch vụ (Ctrl+F)" type="button">
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
 <span>Tìm kiếm kiến thức…</span>
@@ -56,7 +67,7 @@
 </div>
 <div aria-label="Kết quả tìm kiếm" id="searchResults"></div>
 </aside>
-<div class="wrap">
+<main class="wrap" id="main">
 <div class="active" id="home">
 <div class="home-head">
 <h1>Sổ tay Kiến trúc &amp; Dịch vụ AWS SAA-C03</h1>
@@ -69,10 +80,10 @@
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Identity-and-Access-Management_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="IAM">IAM</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Identity-and-Access-Management_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="IAM">IAM</span></h1>
   <div class="content" data-sec="iam" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="AWS Availability Zone" data-track="AWS Global Infrastructure fundamentals">
-<summary><span class="t-title">AWS Global Infrastructure fundamentals</span></summary>
+<summary><h2 class="t-title">AWS Global Infrastructure fundamentals</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS tổ chức hạ tầng toàn cầu thành các Region, Availability Zone và Edge Location.</p>
@@ -100,7 +111,7 @@ User → Route 53
 </div>
 </details>
 <details class="topic" data-progress-aliases="Root Account &amp; IAM Users|IAM: Users &amp; Groups|AWS Console – Simultaneous Sessions|IAM – Nền tảng danh tính AWS" data-track="IAM identities: Root, Users &amp; Groups">
-<summary><span class="t-title">IAM identities: Root, Users &amp; Groups</span></summary>
+<summary><h2 class="t-title">IAM identities: Root, Users &amp; Groups</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>IAM (Identity and Access Management) quản lý danh tính và quyền truy cập tài nguyên AWS.</p>
@@ -127,7 +138,7 @@ Authorization  → Bạn được làm gì?</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="IAM Policies – Cấu trúc đầy đủ|IAM: Permission (Policy)|Sơ đồ tổng quan IAM|IAM Roles cho dịch vụ AWS|IAM – Policies, Roles và đánh giá quyền" data-track="IAM policies, Roles &amp; permission model">
-<summary><span class="t-title">IAM policies, Roles &amp; permission model</span></summary>
+<summary><h2 class="t-title">IAM policies, Roles &amp; permission model</h2></summary>
 <div class="body">
 <h3 class="subheading">IAM Policy</h3>
 <p>Policy là tài liệu JSON quy định ai được phép thực hiện hành động nào trên tài nguyên AWS.</p>
@@ -204,7 +215,7 @@ Authorization  → Bạn được làm gì?</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="IAM – Password Policy|Cách truy cập AWS – 3 phương thức|Cấu hình AWS CLI – aws configure|AWS CloudShell|IAM Security Tools|IAM – Bảo mật credentials và công cụ" data-track="IAM credentials, authentication &amp; security tools">
-<summary><span class="t-title">IAM credentials, authentication &amp; security tools</span></summary>
+<summary><h2 class="t-title">IAM credentials, authentication &amp; security tools</h2></summary>
 <div class="body">
 <h3 class="subheading">Các cách truy cập AWS</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Công cụ</th><th scope="col">Chức năng</th></tr></thead><tbody><tr><td>AWS Console</td><td>Quản lý AWS qua giao diện web.</td></tr>
@@ -251,10 +262,10 @@ Access Analyzer    → Quyền truy cập có rủi ro gì?</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Organizations_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="IAM - Advanced">IAM - Advanced</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Organizations_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="IAM - Advanced">IAM - Advanced</span></h1>
   <div class="content" data-sec="iamadvanced" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="AWS Organizations &amp; Service Control Policies (SCP)">
-<summary><span class="t-title">AWS Organizations &amp; Service Control Policies (SCP)</span></summary>
+<summary><h2 class="t-title">AWS Organizations &amp; Service Control Policies (SCP)</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Organizations giúp quản lý tập trung nhiều AWS Account, tách biệt workload, quản lý chi phí và áp dụng chính sách chung.</p>
@@ -298,7 +309,7 @@ Access Analyzer    → Quyền truy cập có rủi ro gì?</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="IAM policy evaluation, boundaries &amp; cross-account access">
-<summary><span class="t-title">IAM policy evaluation, boundaries &amp; cross-account access</span></summary>
+<summary><h2 class="t-title">IAM policy evaluation, boundaries &amp; cross-account access</h2></summary>
 <div class="body">
 <h3 class="subheading">Policy Evaluation</h3>
 <p>AWS đánh giá các Policy liên quan để quyết định một Request được Allow hay Deny.</p>
@@ -380,7 +391,7 @@ Effective Permission</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS IAM Identity Center">
-<summary><span class="t-title">AWS IAM Identity Center</span></summary>
+<summary><h2 class="t-title">AWS IAM Identity Center</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>IAM Identity Center giúp nhân viên đăng nhập một lần (SSO) để truy cập nhiều AWS Account và ứng dụng được cấp quyền, không cần tạo IAM User riêng trong từng Account.</p>
@@ -418,7 +429,7 @@ User → Identity Source → SSO Portal
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Directory Service &amp; Active Directory integration">
-<summary><span class="t-title">AWS Directory Service &amp; Active Directory integration</span></summary>
+<summary><h2 class="t-title">AWS Directory Service &amp; Active Directory integration</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Directory Service giúp ứng dụng trên AWS sử dụng Active Directory (AD) bằng cách tạo AD trên AWS hoặc kết nối AD hiện có.</p>
@@ -470,7 +481,7 @@ User → Identity Source → SSO Portal
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Control Tower">
-<summary><span class="t-title">AWS Control Tower</span></summary>
+<summary><h2 class="t-title">AWS Control Tower</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Control Tower tự động thiết lập và quản trị môi trường Multi-Account theo cấu hình và quy tắc chung, sử dụng AWS Organizations làm nền tảng.</p>
@@ -521,7 +532,7 @@ Landing Zone
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="LDAP, SAML 2.0, SCIM &amp; Custom Identity Broker">
-<summary><span class="t-title">LDAP, SAML 2.0, SCIM &amp; Custom Identity Broker</span></summary>
+<summary><h2 class="t-title">LDAP, SAML 2.0, SCIM &amp; Custom Identity Broker</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Các giao thức và thành phần giúp tích hợp hệ thống danh tính doanh nghiệp với AWS.</p>
@@ -587,10 +598,10 @@ SAML: IdP → Xác thực đăng nhập → AWS</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-EC2_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="EC2">EC2</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-EC2_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="EC2">EC2</span></h1>
   <div class="content" data-sec="ec2" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="Amazon EC2 – Tổng quan|EC2 User Data|EC2 – Các tuỳ chọn cấu hình khi Launch Instance|Amazon EC2 – Fundamentals và cấu hình instance" data-track="Amazon EC2 fundamentals &amp; launch configuration">
-<summary><span class="t-title">Amazon EC2 fundamentals &amp; launch configuration</span></summary>
+<summary><h2 class="t-title">Amazon EC2 fundamentals &amp; launch configuration</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon EC2 (Elastic Compute Cloud) cung cấp máy chủ ảo trên AWS, cho phép tùy chỉnh CPU, RAM, hệ điều hành, storage và phần mềm.</p>
@@ -626,7 +637,7 @@ User → ALB → Auto Scaling Group
 </div>
 </details>
 <details class="topic" data-progress-aliases="EC2 Instance Types|EC2 Hibernate" data-track="EC2 instance types, lifecycle &amp; Hibernate">
-<summary><span class="t-title">EC2 instance types, lifecycle &amp; Hibernate</span></summary>
+<summary><h2 class="t-title">EC2 instance types, lifecycle &amp; Hibernate</h2></summary>
 <div class="body">
 <h3 class="subheading">Instance Types</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Family</th><th scope="col">Workload phù hợp</th></tr></thead><tbody><tr><td>T / M – General Purpose</td><td>Web, API, Dev/Test; T sử dụng CPU Credits.</td></tr>
@@ -660,7 +671,7 @@ User → ALB → Auto Scaling Group
 </div>
 </details>
 <details class="topic" data-progress-aliases="Security Groups|IAM Role cho EC2 Instance|Elastic IP|Elastic Network Interfaces (ENI)|Amazon EC2 – Networking, Security Group và IAM Role" data-track="EC2 networking, Security Groups &amp; IAM">
-<summary><span class="t-title">EC2 networking, Security Groups &amp; IAM</span></summary>
+<summary><h2 class="t-title">EC2 networking, Security Groups &amp; IAM</h2></summary>
 <div class="body">
 <h3 class="subheading">Security Group (SG)</h3>
 <p>Firewall ảo gắn với ENI, kiểm soát Inbound và Outbound Traffic.</p>
@@ -704,7 +715,7 @@ Private EC2 → VPC Endpoint     → AWS Service</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="EC2 Instances Purchasing Options (Giá EC2)|EC2 Placement Groups|Amazon EC2 – Placement và purchasing options" data-track="EC2 purchasing &amp; placement strategies">
-<summary><span class="t-title">EC2 purchasing &amp; placement strategies</span></summary>
+<summary><h2 class="t-title">EC2 purchasing &amp; placement strategies</h2></summary>
 <div class="body">
 <h3 class="subheading">EC2 Purchasing Options</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Lựa chọn</th><th scope="col">Đặc điểm</th><th scope="col">Dùng khi</th></tr></thead><tbody><tr><td>On-Demand</td><td>Không cam kết</td><td>Workload ngắn hạn, khó dự đoán</td></tr>
@@ -750,7 +761,7 @@ Private EC2 → VPC Endpoint     → AWS Service</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="EC2 Storage Options">
-<summary><span class="t-title">EC2 Storage Options</span></summary>
+<summary><h2 class="t-title">EC2 Storage Options</h2></summary>
 <div class="body">
 <h3 class="subheading">Các loại Storage</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Storage</th><th scope="col">Đặc điểm</th><th scope="col">Dùng khi</th></tr></thead><tbody><tr><td>EBS</td><td>Block Storage, cùng AZ với EC2, lưu dữ liệu bền vững.</td><td>OS, Application, Database</td></tr>
@@ -829,10 +840,10 @@ EC2 (AZ B) → Mount Target B ──┘</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-Elastic-Block-Store_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="EBS">EBS &amp; EFS</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-Elastic-Block-Store_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="EBS">EBS &amp; EFS</span></h1>
   <div class="content" data-sec="ebs" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="EBS Volume – Tổng quan|EBS – Delete on Termination attribute|EBS Volume Types|EBS Multi-Attach – io1/io2 family|Amazon EBS – Volumes, types và attachment" data-track="Amazon EBS: persistent block storage">
-<summary><span class="t-title">Amazon EBS: persistent block storage</span></summary>
+<summary><h2 class="t-title">Amazon EBS: persistent block storage</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon EBS (Elastic Block Store) là Block Storage bền vững kết nối qua mạng với EC2, dùng để lưu hệ điều hành, ứng dụng và database.</p>
@@ -885,7 +896,7 @@ EC2 C ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="EBS Snapshots|AMI (Amazon Machine Image)|Encryption – Mã hoá một EBS volume chưa mã hoá|EBS – Snapshots, encryption và AMI" data-track="EBS snapshots, AMI &amp; encryption">
-<summary><span class="t-title">EBS snapshots, AMI &amp; encryption</span></summary>
+<summary><h2 class="t-title">EBS snapshots, AMI &amp; encryption</h2></summary>
 <div class="body">
 <h3 class="subheading">EBS Snapshot</h3>
 <p>Bản sao dữ liệu EBS tại một thời điểm, dùng để backup, khôi phục hoặc di chuyển Volume.</p>
@@ -961,7 +972,7 @@ Auto Scaling Group
 </div>
 </details>
 <details class="topic" data-progress-aliases="EC2 Instance Store|Amazon EFS – Elastic File System|EBS vs EFS (vs Instance Store)|EC2 storage – EBS, EFS và Instance Store" data-track="EBS vs EFS vs Instance Store">
-<summary><span class="t-title">EBS vs EFS vs Instance Store</span></summary>
+<summary><h2 class="t-title">EBS vs EFS vs Instance Store</h2></summary>
 <div class="body">
 <h3 class="subheading">So sánh</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Tiêu chí</th><th scope="col">EBS</th><th scope="col">EFS</th><th scope="col">Instance Store</th></tr></thead><tbody><tr><td>Kiểu Storage</td><td>Block Storage qua mạng</td><td>Shared File Storage (NFS)</td><td>Local Block Storage</td></tr>
@@ -1042,10 +1053,10 @@ Host lỗi  → Có thể mất dữ liệu</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Elastic-Load-Balancing_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="ALB &amp; ASG">ALB, ASG &amp; Beanstalk</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Elastic-Load-Balancing_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="ALB &amp; ASG">ALB, ASG &amp; Beanstalk</span></h1>
   <div class="content" data-sec="alb" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="High Availability &amp; Scalability cho EC2|Load Balancing là gì?|Vì sao dùng Elastic Load Balancer (ELB)?|High Availability và Elastic Load Balancing" data-track="High availability &amp; Elastic Load Balancing">
-<summary><span class="t-title">High availability &amp; Elastic Load Balancing</span></summary>
+<summary><h2 class="t-title">High availability &amp; Elastic Load Balancing</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Elastic Load Balancing (ELB) tự động phân phối traffic đến các Target đang hoạt động, giúp ứng dụng chia tải và tăng khả năng chịu lỗi.</p>
@@ -1065,7 +1076,7 @@ Host lỗi  → Có thể mất dữ liệu</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Các loại Load Balancer trên AWS|Application Load Balancer (ALB) – v2|Network Load Balancer (NLB) - v2|Gateway Load Balancer (GWLB)|ALB, NLB và GWLB" data-track="ALB vs NLB vs GWLB">
-<summary><span class="t-title">ALB vs NLB vs GWLB</span></summary>
+<summary><h2 class="t-title">ALB vs NLB vs GWLB</h2></summary>
 <div class="body">
 <h3 class="subheading">So sánh các loại Load Balancer</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Loại</th><th scope="col">Layer</th><th scope="col">Giao thức</th><th scope="col">Dùng khi</th></tr></thead><tbody><tr><td>ALB</td><td>Layer 7</td><td>HTTP/HTTPS</td><td>Website, API, Microservices</td></tr>
@@ -1096,7 +1107,7 @@ Host lỗi  → Có thể mất dữ liệu</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Health Checks|Load Balancer Security Groups|Target Groups|Sticky Sessions (Session Affinity)|Sticky Sessions – Cookie Names|Cross-Zone Load Balancing|ELB – SSL/TLS Certificates|SNI – Server Name Indication|Connection Draining / Deregistration Delay|ELB – Targets, health checks và traffic behavior|ELB – TLS certificates và SNI" data-track="ELB targets, health, sessions &amp; TLS">
-<summary><span class="t-title">ELB targets, health, sessions &amp; TLS</span></summary>
+<summary><h2 class="t-title">ELB targets, health, sessions &amp; TLS</h2></summary>
 <div class="body">
 <h3 class="subheading">Các thành phần</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Thành phần</th><th scope="col">Chức năng</th></tr></thead><tbody><tr><td>Listener</td><td>Nhận traffic theo Protocol và Port.</td></tr>
@@ -1156,7 +1167,7 @@ Client → HTTPS → ALB → HTTPS → EC2</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Auto Scaling Group (ASG) – Tổng quan|ASG – Launch Template &amp; Attributes|Amazon EC2 Auto Scaling" data-track="Auto Scaling Groups &amp; Launch Templates">
-<summary><span class="t-title">Auto Scaling Groups &amp; Launch Templates</span></summary>
+<summary><h2 class="t-title">Auto Scaling Groups &amp; Launch Templates</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Auto Scaling Group (ASG) tự động duy trì, tăng/giảm số lượng EC2 và thay thế Instance bị lỗi.</p>
@@ -1189,7 +1200,7 @@ Client → HTTPS → ALB → HTTPS → EC2</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="ASG – Scaling với CloudWatch Alarms|ASG – Scaling Policies (tổng quan)|ASG – Dynamic Scaling (Target Tracking / Simple / Step)|ASG – Scheduled Scaling|ASG – Predictive Scaling|ASG – Metrics tốt để Scale (Good metrics)|ASG – Scaling Cooldowns" data-track="ASG scaling policies, metrics &amp; cooldowns">
-<summary><span class="t-title">ASG scaling policies, metrics &amp; cooldowns</span></summary>
+<summary><h2 class="t-title">ASG scaling policies, metrics &amp; cooldowns</h2></summary>
 <div class="body">
 <h3 class="subheading">Scaling Policies</h3>
 <p>Quy định khi nào ASG cần tăng hoặc giảm Desired Capacity.</p>
@@ -1225,7 +1236,7 @@ Client → HTTPS → ALB → HTTPS → EC2</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Elastic Beanstalk – Overview|Elastic Beanstalk – Web Server Tier vs Worker Tier" data-track="AWS Elastic Beanstalk">
-<summary><span class="t-title">AWS Elastic Beanstalk</span></summary>
+<summary><h2 class="t-title">AWS Elastic Beanstalk</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Elastic Beanstalk là dịch vụ PaaS (Platform as a Service) giúp deploy ứng dụng mà không cần tự thiết lập từng thành phần hạ tầng.</p>
@@ -1303,10 +1314,10 @@ Elastic Beanstalk
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-RDS_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="RDS + Aurora + ElasticCache">RDS, Aurora &amp; ElastiCache</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-RDS_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="RDS + Aurora + ElasticCache">RDS, Aurora &amp; ElastiCache</span></h1>
   <div class="content" data-sec="rdsauroraelasticcache" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="Amazon RDS – Tổng quan|RDS vs DB tự cài trên EC2 (ưu điểm)|RDS Storage Auto Scaling|RDS Custom|Danh sách Ports cần biết (Important vs Database)|Amazon RDS – Fundamentals và vận hành" data-track="Amazon RDS fundamentals &amp; operations">
-<summary><span class="t-title">Amazon RDS fundamentals &amp; operations</span></summary>
+<summary><h2 class="t-title">Amazon RDS fundamentals &amp; operations</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon RDS (Relational Database Service) là dịch vụ Managed Relational Database, hỗ trợ MySQL, PostgreSQL, MariaDB, Oracle, SQL Server và Db2.</p>
@@ -1343,7 +1354,7 @@ Elastic Beanstalk
 </div>
 </details>
 <details class="topic" data-progress-aliases="RDS Read Replicas – Đọc mở rộng (read scalability)|RDS Read Replicas – Use Cases|RDS Read Replicas – Network Cost|RDS Multi-AZ (Disaster Recovery)|RDS – Từ Single-AZ sang Multi-AZ|RDS – Multi-AZ, Read Replicas và scaling" data-track="RDS Multi-AZ &amp; Read Replicas">
-<summary><span class="t-title">RDS Multi-AZ &amp; Read Replicas</span></summary>
+<summary><h2 class="t-title">RDS Multi-AZ &amp; Read Replicas</h2></summary>
 <div class="body">
 <h3 class="subheading">Multi-AZ DB Instance</h3>
 <p>Sử dụng Standby Instance ở AZ khác để tăng High Availability và tự động Failover.</p>
@@ -1384,7 +1395,7 @@ Elastic Beanstalk
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon Aurora – Tổng quan|Aurora – High Availability &amp; Read Scaling (6 bản sao)|Aurora DB Cluster – Writer &amp; Reader Endpoints|Aurora Replicas – Auto Scaling|Aurora – Custom Endpoints|Amazon Aurora" data-track="Amazon Aurora architecture &amp; scaling">
-<summary><span class="t-title">Amazon Aurora architecture &amp; scaling</span></summary>
+<summary><h2 class="t-title">Amazon Aurora architecture &amp; scaling</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Aurora là Managed Relational Database tương thích MySQL/PostgreSQL, có kiến trúc tách biệt Compute và Storage.</p>
@@ -1414,7 +1425,7 @@ Elastic Beanstalk
 </div>
 </details>
 <details class="topic" data-progress-aliases="Aurora Serverless|Aurora Global Database|Aurora Machine Learning|Babelfish cho Aurora PostgreSQL|Aurora Database Cloning" data-track="Aurora Serverless, Global &amp; advanced capabilities">
-<summary><span class="t-title">Aurora Serverless, Global &amp; advanced capabilities</span></summary>
+<summary><h2 class="t-title">Aurora Serverless, Global &amp; advanced capabilities</h2></summary>
 <div class="body">
 <h3 class="subheading">Aurora Serverless v2</h3>
 <p>Tự động điều chỉnh Compute Capacity theo workload trong giới hạn ACU (Aurora Capacity Unit) được cấu hình.</p>
@@ -1444,7 +1455,7 @@ Traffic giảm → ACU giảm</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="RDS Backups (Automated &amp; Snapshots)|RDS &amp; Aurora – Restore Options|RDS &amp; Aurora – Security|Amazon RDS Proxy|RDS/Aurora – Backup, restore, security và RDS Proxy" data-track="RDS/Aurora backup, restore, security &amp; RDS Proxy">
-<summary><span class="t-title">RDS/Aurora backup, restore, security &amp; RDS Proxy</span></summary>
+<summary><h2 class="t-title">RDS/Aurora backup, restore, security &amp; RDS Proxy</h2></summary>
 <div class="body">
 <h3 class="subheading">Backup &amp; Restore</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Tính năng</th><th scope="col">Chức năng</th></tr></thead><tbody><tr><td>Automated Backup</td><td>Tự động Backup và lưu Transaction Logs.</td></tr>
@@ -1501,7 +1512,7 @@ RDS Event → SNS / EventBridge → Notification / Automation</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon ElastiCache – Tổng quan|ElastiCache – Redis vs Memcached|ElastiCache – Cache Security (IAM Auth / Redis AUTH)|ElastiCache – Redis Use Case (Gaming Leaderboard)" data-track="Amazon ElastiCache">
-<summary><span class="t-title">Amazon ElastiCache</span></summary>
+<summary><h2 class="t-title">Amazon ElastiCache</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon ElastiCache là Managed In-memory Cache, lưu dữ liệu trong RAM để giảm độ trễ và số lượng Query đến Database.</p>
@@ -1563,10 +1574,10 @@ RDS Event → SNS / EventBridge → Notification / Automation</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Databases_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Databases">Purpose-Built Databases</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Databases_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Databases">Purpose-Built Databases</span></h1>
   <div class="content" data-sec="databases" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="Amazon DocumentDB">
-<summary><span class="t-title">Amazon DocumentDB</span></summary>
+<summary><h2 class="t-title">Amazon DocumentDB</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon DocumentDB là Managed Document Database tương thích MongoDB API, lưu dữ liệu dạng JSON-like Document với Schema linh hoạt.</p>
@@ -1601,7 +1612,7 @@ DocumentDB Cluster
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Neptune">
-<summary><span class="t-title">Amazon Neptune</span></summary>
+<summary><h2 class="t-title">Amazon Neptune</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Neptune là Managed Graph Database, tối ưu lưu trữ và truy vấn dữ liệu có nhiều mối quan hệ.</p>
@@ -1636,7 +1647,7 @@ DocumentDB Cluster
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Timestream">
-<summary><span class="t-title">Amazon Timestream</span></summary>
+<summary><h2 class="t-title">Amazon Timestream</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Timestream for LiveAnalytics là Serverless Time-Series Database, tối ưu lưu trữ và phân tích dữ liệu theo thời gian.</p>
@@ -1670,7 +1681,7 @@ DocumentDB Cluster
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Keyspaces (for Apache Cassandra)">
-<summary><span class="t-title">Amazon Keyspaces (for Apache Cassandra)</span></summary>
+<summary><h2 class="t-title">Amazon Keyspaces (for Apache Cassandra)</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Keyspaces là Serverless NoSQL Wide-column Database tương thích Apache Cassandra, giúp chạy ứng dụng Cassandra mà không cần quản lý Nodes hoặc Cluster.</p>
@@ -1713,10 +1724,10 @@ Cần Cassandra-compatible → Keyspaces</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-Route-53_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Route 53">Route 53 &amp; Hybrid DNS</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-Route-53_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Route 53">Route 53 &amp; Hybrid DNS</span></h1>
   <div class="content" data-sec="route53" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="DNS – Domain Name System là gì?|DNS – Quy trình phân giải tên miền (How DNS Works)|Amazon Route 53 – Tổng quan|Route 53 – Records (thành phần của một bản ghi)|Route 53 – Record Types (A / AAAA / CNAME / NS)|Route 53 – Hosted Zones (Public vs Private)|Route 53 – 3rd Party Registrar (Registrar ≠ DNS Service)|Route 53 – DNS fundamentals, records và Hosted Zones" data-track="DNS &amp; Amazon Route 53 fundamentals">
-<summary><span class="t-title">DNS &amp; Amazon Route 53 fundamentals</span></summary>
+<summary><h2 class="t-title">DNS &amp; Amazon Route 53 fundamentals</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Route 53 là Managed DNS Service, giúp phân giải tên miền, đăng ký Domain và lựa chọn Endpoint dựa trên Routing Policy.</p>
@@ -1756,7 +1767,7 @@ www.example.com → CNAME → example.com</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Route 53 – Routing Policies|Route 53 – Routing Policies (Simple / Weighted / Latency)|Routing Policy – Simple|Routing Policy – Weighted|Routing Policy – Latency-based|Routing Policy – Geolocation|Routing Policy – Geoproximity|Routing Policy – IP-based|Routing Policy – Multi-Value Answer|Route 53 – Routing policies và health checks" data-track="Route 53 routing policies">
-<summary><span class="t-title">Route 53 routing policies</span></summary>
+<summary><h2 class="t-title">Route 53 routing policies</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Routing Policy quyết định Endpoint nào được Route 53 trả về khi Client thực hiện DNS Query.</p>
@@ -1795,7 +1806,7 @@ Bias âm    → Thu hẹp vùng nhận Traffic</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Route 53 – Health Checks|Routing Policy – Failover (Active-Passive)" data-track="Route 53 health checks &amp; failover">
-<summary><span class="t-title">Route 53 health checks &amp; failover</span></summary>
+<summary><h2 class="t-title">Route 53 health checks &amp; failover</h2></summary>
 <div class="body">
 <h3 class="subheading">Health Check</h3>
 <p>Kiểm tra trạng thái Endpoint để Route 53 lựa chọn DNS Record phù hợp.</p>
@@ -1830,7 +1841,7 @@ Primary Unhealthy → Trả về Secondary</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Route 53 – Hybrid DNS &amp; Route 53 Resolver|Route 53 – Resolver Endpoints (Inbound &amp; Outbound)|Route 53 Resolver và Hybrid DNS" data-track="Hybrid DNS &amp; Route 53 Resolver">
-<summary><span class="t-title">Hybrid DNS &amp; Route 53 Resolver</span></summary>
+<summary><h2 class="t-title">Hybrid DNS &amp; Route 53 Resolver</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Route 53 Resolver giúp AWS VPC và mạng On-premises phân giải tên miền DNS của nhau.</p>
@@ -1901,10 +1912,10 @@ On-premises ← Outbound ← AWS DNS</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-Simple-Storage-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="S3">Amazon S3</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-Simple-Storage-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="S3">Amazon S3</span></h1>
   <div class="content" data-sec="s3" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="Amazon S3 – Use cases (Trường hợp sử dụng)|Amazon S3 – Buckets &amp; Objects|S3 – Quy tắc &amp; ràng buộc đặt tên Bucket|S3 – Static Website Hosting|Amazon S3 – Fundamentals, buckets và website hosting" data-track="Amazon S3 fundamentals, buckets &amp; websites">
-<summary><span class="t-title">Amazon S3 fundamentals, buckets &amp; websites</span></summary>
+<summary><h2 class="t-title">Amazon S3 fundamentals, buckets &amp; websites</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon S3 (Simple Storage Service) là dịch vụ Object Storage, dùng để lưu file, hình ảnh, video, backup, logs và Data Lake với khả năng mở rộng cao.</p>
@@ -1941,7 +1952,7 @@ On-premises ← Outbound ← AWS DNS</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Lựa chọn mã hóa object|S3 – SSE-S3: khóa do S3 quản lý|S3 – SSE-KMS và giới hạn hạn ngạch KMS|S3 – SSE-C: khóa do khách hàng cung cấp|S3 – Mã hóa phía client|S3 – Ép HTTPS với aws:SecureTransport|S3 – CORS: chia sẻ tài nguyên khác origin|S3 – Encryption" data-track="S3 encryption, HTTPS &amp; CORS">
-<summary><span class="t-title">S3 encryption, HTTPS &amp; CORS</span></summary>
+<summary><h2 class="t-title">S3 encryption, HTTPS &amp; CORS</h2></summary>
 <div class="body">
 <h3 class="subheading">S3 Encryption</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Loại</th><th scope="col">Quản lý Key</th><th scope="col">Đặc điểm</th></tr></thead><tbody><tr><td>SSE-S3</td><td>AWS S3</td><td>AES-256, mặc định cho Object mới.</td></tr>
@@ -1967,7 +1978,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Versioning|S3 – Replication (CRR &amp; SRR)|S3 – Replication (Notes / Gotchas)|S3 – MFA Delete|S3 – Object Lock (WORM)|S3 – Versioning, replication và data protection" data-track="S3 versioning, replication &amp; immutable protection">
-<summary><span class="t-title">S3 versioning, replication &amp; immutable protection</span></summary>
+<summary><h2 class="t-title">S3 versioning, replication &amp; immutable protection</h2></summary>
 <div class="body">
 <h3 class="subheading">S3 Versioning</h3>
 <p>Giữ nhiều phiên bản của cùng một Object, giúp khôi phục dữ liệu bị ghi đè hoặc xóa nhầm.</p>
@@ -2007,7 +2018,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Storage Classes (Tổng quan)|S3 – Standard (General Purpose)|S3 – Infrequent Access (Standard-IA &amp; One Zone-IA)|S3 – Intelligent-Tiering|S3 – Glacier Storage Classes|S3 – Storage Classes Comparison (Bảng so sánh)|S3 – Express One Zone|S3 – Lifecycle Rules (Transition &amp; Expiration)|S3 – Lifecycle Rules: Scenario 1 (thumbnails EC2)|Amazon S3 Analytics – Storage Class Analysis|S3 – Storage Classes|S3 – Lifecycle, Analytics và cost ownership" data-track="S3 storage classes &amp; lifecycle">
-<summary><span class="t-title">S3 storage classes &amp; lifecycle</span></summary>
+<summary><h2 class="t-title">S3 storage classes &amp; lifecycle</h2></summary>
 <div class="body">
 <h3 class="subheading">S3 Storage Classes</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Storage Class</th><th scope="col">Dùng khi</th><th scope="col">Phạm vi</th><th scope="col">Retrieval</th><th scope="col">Min. Storage</th></tr></thead><tbody><tr><td>Standard</td><td>Truy cập thường xuyên</td><td>Multi-AZ</td><td>Ngay lập tức</td><td>Không</td></tr>
@@ -2057,7 +2068,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Event Notifications|S3 – Event Notifications: IAM / Resource Permissions" data-track="S3 events &amp; service integrations">
-<summary><span class="t-title">S3 events &amp; service integrations</span></summary>
+<summary><h2 class="t-title">S3 events &amp; service integrations</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>S3 Event Notifications tự động gửi Event khi Object được tạo, xóa hoặc thay đổi để kích hoạt các tác vụ xử lý.</p>
@@ -2092,7 +2103,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Baseline Performance|S3 – Performance: Multi-Part Upload &amp; Transfer Acceleration|S3 – Performance: Byte-Range Fetches|S3 – Batch Operations|S3 – Requester Pays|S3 – Events, performance và batch operations" data-track="S3 performance, Requester Pays &amp; Batch Operations">
-<summary><span class="t-title">S3 performance, Requester Pays &amp; Batch Operations</span></summary>
+<summary><h2 class="t-title">S3 performance, Requester Pays &amp; Batch Operations</h2></summary>
 <div class="body">
 <h3 class="subheading">S3 Performance</h3>
 <p>S3 hỗ trợ tối thiểu trên mỗi Partitioned Prefix:</p>
@@ -2140,7 +2151,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Storage Lens|S3 – Storage Lens: Default Dashboard|S3 – Storage Lens: Free vs Paid|S3 – Storage Lens: Tóm tắt các nhóm Metrics|S3 – Server Access Logging|S3 – Server Access Logging: tránh logging loop|S3 Storage Lens" data-track="S3 logging, Storage Lens &amp; analytics">
-<summary><span class="t-title">S3 logging, Storage Lens &amp; analytics</span></summary>
+<summary><h2 class="t-title">S3 logging, Storage Lens &amp; analytics</h2></summary>
 <div class="body">
 <h3 class="subheading">Các công cụ giám sát và phân tích</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Công cụ</th><th scope="col">Chức năng</th></tr></thead><tbody><tr><td>S3 Server Access Logging</td><td>Ghi lại Request truy cập Bucket.</td></tr>
@@ -2176,7 +2187,7 @@ Read   → kms:Decrypt</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="S3 – Security (Bảo mật S3)|S3 – Bucket Policies|S3 – Pre-signed URLs|S3 – Access Points|S3 – Access Points: VPC Origin|S3 Object Lambda|S3 – Security và access control" data-track="S3 access control, sharing &amp; access points">
-<summary><span class="t-title">S3 access control, sharing &amp; access points</span></summary>
+<summary><h2 class="t-title">S3 access control, sharing &amp; access points</h2></summary>
 <div class="body">
 <h3 class="subheading">S3 Access Control</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Cơ chế</th><th scope="col">Chức năng</th></tr></thead><tbody><tr><td>IAM Policy</td><td>Quy định User/Role được thực hiện Action nào.</td></tr>
@@ -2268,10 +2279,10 @@ Data Team    → Data Access Point    ──┘</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-CloudFront_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Cloud Front &amp; AWS Global Accelerator">CloudFront &amp; Global Accelerator</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-CloudFront_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Cloud Front &amp; AWS Global Accelerator">CloudFront &amp; Global Accelerator</span></h1>
   <div class="content" data-sec="cloudfrontawsglobalaccel" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="CloudFront – Origins|CloudFront – VPC Origin cho private ALB NLB EC2|Amazon CloudFront" data-track="Amazon CloudFront: CDN &amp; origins">
-<summary><span class="t-title">Amazon CloudFront: CDN &amp; origins</span></summary>
+<summary><h2 class="t-title">Amazon CloudFront: CDN &amp; origins</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon CloudFront là CDN (Content Delivery Network), giúp phân phối nội dung thông qua Edge Location gần người dùng để giảm Latency và tải lên Origin.</p>
@@ -2325,7 +2336,7 @@ Data Team    → Data Access Point    ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="CloudFront – Geo Restriction|CloudFront – Cache Invalidation" data-track="CloudFront caching, delivery controls &amp; geo restriction">
-<summary><span class="t-title">CloudFront caching, delivery controls &amp; geo restriction</span></summary>
+<summary><h2 class="t-title">CloudFront caching, delivery controls &amp; geo restriction</h2></summary>
 <div class="body">
 <h3 class="subheading">Cache Key &amp; Cache Policy</h3>
 <p>Cache Key xác định các Request nào có thể sử dụng chung một bản Cache.</p>
@@ -2386,7 +2397,7 @@ Data Team    → Data Access Point    ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="AWS Global Accelerator – Bài toán độ trễ Internet|Unicast IP và Anycast IP|AWS Global Accelerator – Cách hoạt động và endpoint" data-track="AWS Global Accelerator">
-<summary><span class="t-title">AWS Global Accelerator</span></summary>
+<summary><h2 class="t-title">AWS Global Accelerator</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Global Accelerator giúp tăng tốc kết nối TCP/UDP toàn cầu bằng Static Anycast IP và AWS Backbone Network, không Cache nội dung.</p>
@@ -2421,7 +2432,7 @@ Regional Endpoint
 </div>
 </details>
 <details class="topic" data-progress-aliases="CloudFront so với S3 Cross-Region Replication|CloudFront và AWS Global Accelerator – Chọn dịch vụ|CloudFront, Global Accelerator và S3 CRR – Chọn kiến trúc" data-track="CloudFront vs Global Accelerator vs S3 CRR">
-<summary><span class="t-title">CloudFront vs Global Accelerator vs S3 CRR</span></summary>
+<summary><h2 class="t-title">CloudFront vs Global Accelerator vs S3 CRR</h2></summary>
 <div class="body">
 <h3 class="subheading">So sánh</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Tiêu chí</th><th scope="col">CloudFront</th><th scope="col">Global Accelerator</th><th scope="col">S3 CRR</th></tr></thead><tbody><tr><td>Bản chất</td><td>CDN</td><td>Network Acceleration</td><td>Data Replication</td></tr>
@@ -2479,10 +2490,10 @@ Regional Endpoint
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Storage_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="AWS Storage Extras">AWS Storage Extras</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Storage_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="AWS Storage Extras">AWS Storage Extras</span></h1>
   <div class="content" data-sec="awsstorageextras" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="Snowball – Di chuyển dữ liệu ngoại tuyến|Snowball Edge – Storage Optimized và Compute Optimized|Snowball – Đường vào S3 và Glacier" data-track="AWS Snow Family">
-<summary><span class="t-title">[Không nhận khách hàng mới] AWS Snow Family</span></summary>
+<summary><h2 class="t-title">[Không nhận khách hàng mới] AWS Snow Family</h2></summary>
 <div class="body">
 <p>Lưu ý về tình trạng dịch vụ:</p>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Dịch vụ</th><th scope="col">Tình trạng</th></tr></thead><tbody><tr><td>AWS Snowcone</td><td>Ngừng cung cấp từ 12/11/2024, kết thúc hỗ trợ từ 12/11/2025.</td></tr>
@@ -2510,7 +2521,7 @@ Tạo Job → Nhận thiết bị
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon FSx – Chọn hệ thống file được quản lý|FSx for Windows File Server|FSx for Lustre – HPC và S3|FSx for Lustre – Scratch và Persistent|FSx for NetApp ONTAP|FSx for OpenZFS|Amazon FSx" data-track="Amazon FSx managed file systems">
-<summary><span class="t-title">Amazon FSx managed file systems</span></summary>
+<summary><h2 class="t-title">Amazon FSx managed file systems</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon FSx cung cấp các Managed File System chuyên biệt, giúp sử dụng những tính năng và giao thức filesystem có sẵn mà không cần tự vận hành máy chủ lưu trữ.</p>
@@ -2555,7 +2566,7 @@ Tạo Job → Nhận thiết bị
 </div>
 </details>
 <details class="topic" data-progress-aliases="AWS Storage Gateway – Hybrid storage|Storage Gateway – S3 File Gateway|Storage Gateway – Volume Gateway|Storage Gateway – Tape Gateway" data-track="AWS Storage Gateway">
-<summary><span class="t-title">AWS Storage Gateway</span></summary>
+<summary><h2 class="t-title">AWS Storage Gateway</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Storage Gateway kết nối hệ thống On-premises với AWS Storage, cho phép ứng dụng tiếp tục sử dụng các giao thức File, Block hoặc Tape quen thuộc.</p>
@@ -2600,7 +2611,7 @@ On-premises App → NFS/SMB → File Gateway → S3</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="AWS DataSync – Đồng bộ dữ liệu có lịch|AWS Transfer Family – SFTP, FTPS và FTP được quản lý|AWS DataSync và Transfer Family" data-track="AWS DataSync &amp; Transfer Family">
-<summary><span class="t-title">AWS DataSync &amp; Transfer Family</span></summary>
+<summary><h2 class="t-title">AWS DataSync &amp; Transfer Family</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS DataSync</h3>
 <p>Managed Data Transfer Service giúp di chuyển và đồng bộ lượng lớn dữ liệu giữa các hệ thống Storage qua mạng.</p>
@@ -2645,7 +2656,7 @@ S3 ← Transfer Family ← Partner SFTP Server (RETRIEVE)</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="AWS Storage – Bản đồ chọn dịch vụ|AWS Storage – Chọn dịch vụ" data-track="AWS storage selection guide">
-<summary><span class="t-title">AWS storage selection guide</span></summary>
+<summary><h2 class="t-title">AWS storage selection guide</h2></summary>
 <div class="body">
 <h3 class="subheading">Chọn Storage Service</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Nhu cầu</th><th scope="col">Dịch vụ</th></tr></thead><tbody><tr><td>Object, Backup, Data Lake, Static Content</td><td>Amazon S3</td></tr>
@@ -2691,10 +2702,10 @@ Direct Connect  → Cung cấp đường kết nối mạng</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Application-Integration_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="SQS, SNS, Kinesis, Active MQ">SQS, SNS, Kinesis &amp; Amazon MQ</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Application-Integration_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="SQS, SNS, Kinesis, Active MQ">SQS, SNS, Kinesis &amp; Amazon MQ</span></h1>
   <div class="content" data-sec="sqssnskinesisactivemq" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="SQS – Vì sao cần hàng đợi và decoupling|SQS Standard Queue – Đặc tính và giới hạn|SQS – Vòng đời gửi, nhận và xóa message|SQS – Scale consumer, ASG và tách tầng ứng dụng|SQS – Bảo mật với IAM, Queue Policy và KMS|SQS – Visibility Timeout, retry và DLQ|SQS – Long Polling|SQS FIFO Queue – Thứ tự và chống trùng" data-track="Amazon SQS">
-<summary><span class="t-title">Amazon SQS</span></summary>
+<summary><h2 class="t-title">Amazon SQS</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon SQS (Simple Queue Service) là Managed Message Queue, giúp tách biệt Producer và Consumer, xử lý bất đồng bộ và lưu công việc chờ xử lý khi traffic tăng đột biến.</p>
@@ -2742,7 +2753,7 @@ SQS Queue → CloudWatch Metric → ASG / Lambda
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon SNS – Pub/Sub và các subscriber|Amazon SNS – Nguồn tích hợp và bảo mật|SNS + SQS – Fan-out bền vững|Amazon SNS FIFO Topic – Thứ tự và chống trùng|Amazon SNS Message Filtering – Lọc tại subscription|SNS → Amazon Data Firehose – Lưu event đến đích" data-track="Amazon SNS">
-<summary><span class="t-title">Amazon SNS</span></summary>
+<summary><h2 class="t-title">Amazon SNS</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon SNS (Simple Notification Service) là dịch vụ Pub/Sub Messaging, chủ động gửi một Message đến nhiều Subscriber (Fan-out).</p>
@@ -2786,7 +2797,7 @@ Order Created → SNS Topic
 </div>
 </details>
 <details class="topic" data-progress-aliases="Kinesis Data Streams – Stream có replay|Kinesis Data Streams – Provisioned và On-demand" data-track="Amazon Kinesis Data Streams">
-<summary><span class="t-title">Amazon Kinesis Data Streams</span></summary>
+<summary><h2 class="t-title">Amazon Kinesis Data Streams</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Kinesis Data Streams (KDS) là dịch vụ thu thập và lưu trữ Streaming Data theo thời gian thực, cho phép nhiều Consumer đọc độc lập và Replay dữ liệu.</p>
@@ -2852,7 +2863,7 @@ Customer B → Partition Key B → Shard 2</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon Data Firehose – Delivery stream được quản lý" data-track="Amazon Data Firehose">
-<summary><span class="t-title">Amazon Data Firehose</span></summary>
+<summary><h2 class="t-title">Amazon Data Firehose</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Data Firehose là Managed Streaming Delivery Service, tự động chuyển Streaming Data đến Storage hoặc Analytics Destination mà không cần quản lý Shard và Consumer.</p>
@@ -2885,7 +2896,7 @@ Amazon Data Firehose
 </div>
 </details>
 <details class="topic" data-progress-aliases="Amazon MQ – Broker managed cho ứng dụng legacy" data-track="Amazon MQ">
-<summary><span class="t-title">Amazon MQ</span></summary>
+<summary><h2 class="t-title">Amazon MQ</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon MQ là Managed Message Broker hỗ trợ Apache ActiveMQ và RabbitMQ, phù hợp migrate ứng dụng đang sử dụng các giao thức Messaging truyền thống lên AWS.</p>
@@ -2919,7 +2930,7 @@ Amazon Data Firehose
 </div>
 </details>
 <details class="topic" data-progress-aliases="SQS, SNS, Kinesis và Firehose – Chọn dịch vụ|SQS vs SNS vs Kinesis – Chọn dịch vụ|Kinesis Data Streams và Amazon Data Firehose – Chọn dịch vụ" data-track="SQS vs SNS vs Kinesis vs Firehose vs MQ">
-<summary><span class="t-title">SQS vs SNS vs Kinesis vs Firehose vs MQ</span></summary>
+<summary><h2 class="t-title">SQS vs SNS vs Kinesis vs Firehose vs MQ</h2></summary>
 <div class="body">
 <h3 class="subheading">So sánh</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Dịch vụ</th><th scope="col">Mô hình</th><th scope="col">Đặc điểm chính</th><th scope="col">Dùng khi</th></tr></thead><tbody><tr><td>SQS</td><td>Queue / Pull</td><td>Buffer, Retry, DLQ</td><td>Async Job Processing</td></tr>
@@ -2969,10 +2980,10 @@ Existing ActiveMQ / RabbitMQ App → Amazon MQ</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-Elastic-Container-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="ECS, Fargate, ECR &amp; EKS">ECS, Fargate, ECR &amp; EKS</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-Elastic-Container-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="ECS, Fargate, ECR &amp; EKS">ECS, Fargate, ECR &amp; EKS</span></h1>
   <div class="content" data-sec="ecsfargateecreks" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="ECS – Auto Scaling service và capacity EC2" data-track="Amazon ECS – Orchestration, tasks và services">
-<summary><span class="t-title">Amazon ECS – Orchestration, tasks và services</span></summary>
+<summary><h2 class="t-title">Amazon ECS – Orchestration, tasks và services</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon ECS (Elastic Container Service) là dịch vụ Container Orchestration giúp triển khai, quản lý, mở rộng và thay thế Container khi gặp lỗi.</p>
@@ -3059,7 +3070,7 @@ ECS Tasks → EFS → Shared Persistent Files</code></pre>
 </div>
 </details>
 <details class="topic" data-track="AWS Fargate">
-<summary><span class="t-title">AWS Fargate</span></summary>
+<summary><h2 class="t-title">AWS Fargate</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Fargate là Serverless Compute dành cho Container, sử dụng với ECS hoặc EKS mà không cần quản lý EC2 bên dưới.</p>
@@ -3089,7 +3100,7 @@ ECS Tasks → EFS → Shared Persistent Files</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="ECR – Kho image, pull và bảo mật" data-track="Amazon ECR">
-<summary><span class="t-title">Amazon ECR</span></summary>
+<summary><h2 class="t-title">Amazon ECR</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon ECR (Elastic Container Registry) là Managed Container Registry, dùng để lưu trữ và phân phối Docker/OCI Container Image.</p>
@@ -3133,7 +3144,7 @@ ECS Tasks → EFS → Shared Persistent Files</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="EKS – Kiến trúc Kubernetes đa AZ|EKS – Node groups và persistent volumes" data-track="Amazon EKS">
-<summary><span class="t-title">Amazon EKS</span></summary>
+<summary><h2 class="t-title">Amazon EKS</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon EKS (Elastic Kubernetes Service) là Managed Kubernetes Service, giúp chạy Kubernetes trên AWS mà không cần tự quản lý Control Plane.</p>
@@ -3274,10 +3285,10 @@ Pod → PVC → StorageClass → CSI Driver → AWS Storage</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Lambda_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Severless Overview">Serverless Overview</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Lambda_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Severless Overview">Serverless Overview</span></h1>
   <div class="content" data-sec="severlessoverview" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="AWS Lambda">
-<summary><span class="t-title">AWS Lambda</span></summary>
+<summary><h2 class="t-title">AWS Lambda</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Lambda là dịch vụ Serverless Compute, giúp chạy code khi có Event mà không cần quản lý máy chủ.</p>
@@ -3348,7 +3359,7 @@ Lambda C ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon DynamoDB">
-<summary><span class="t-title">Amazon DynamoDB</span></summary>
+<summary><h2 class="t-title">Amazon DynamoDB</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon DynamoDB là Serverless NoSQL Database, lưu dữ liệu theo mô hình Key-Value và Document với độ trễ thấp, khả năng mở rộng cao.</p>
@@ -3413,7 +3424,7 @@ Lambda C ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon API Gateway">
-<summary><span class="t-title">Amazon API Gateway</span></summary>
+<summary><h2 class="t-title">Amazon API Gateway</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon API Gateway là dịch vụ quản lý API, đứng giữa Client và Backend để xử lý Routing, Authentication, Authorization và Traffic Control.</p>
@@ -3478,7 +3489,7 @@ Lambda C ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Step Functions">
-<summary><span class="t-title">AWS Step Functions</span></summary>
+<summary><h2 class="t-title">AWS Step Functions</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Step Functions là dịch vụ Serverless Workflow Orchestration, giúp điều phối nhiều bước xử lý, quản lý trạng thái, Retry và Error Handling.</p>
@@ -3515,7 +3526,7 @@ SQS            → Lưu công việc chờ xử lý</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Cognito">
-<summary><span class="t-title">Amazon Cognito</span></summary>
+<summary><h2 class="t-title">Amazon Cognito</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Cognito cung cấp hệ thống quản lý danh tính cho người dùng Web/Mobile Application, hỗ trợ đăng ký, đăng nhập và truy cập AWS Resource.</p>
@@ -3563,7 +3574,7 @@ IAM Identity Center → SSO cho nhân viên</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="CloudFront Functions &amp; Lambda@Edge">
-<summary><span class="t-title">CloudFront Functions &amp; Lambda@Edge</span></summary>
+<summary><h2 class="t-title">CloudFront Functions &amp; Lambda@Edge</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Cả hai đều cho phép chạy Code tại CloudFront Edge để xử lý Request/Response trước hoặc sau khi truy cập Origin.</p>
@@ -3609,7 +3620,7 @@ CloudFront Cache
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS AppSync">
-<summary><span class="t-title">AWS AppSync</span></summary>
+<summary><h2 class="t-title">AWS AppSync</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS AppSync là Serverless API Service hỗ trợ GraphQL và Real-time Pub/Sub, cho phép ứng dụng lấy dữ liệu từ nhiều nguồn thông qua một API.</p>
@@ -3660,10 +3671,10 @@ AWS AppSync
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Analytics_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Data &amp; Analytics">Data &amp; Analytics</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Analytics_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Data &amp; Analytics">Data &amp; Analytics</span></h1>
   <div class="content" data-sec="dataanalytics" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="Amazon Athena">
-<summary><span class="t-title">Amazon Athena</span></summary>
+<summary><h2 class="t-title">Amazon Athena</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Athena là dịch vụ Serverless SQL Query, cho phép truy vấn trực tiếp dữ liệu trong S3 mà không cần tạo Database hoặc quản lý Server.</p>
@@ -3705,7 +3716,7 @@ Athena            → Thực thi SQL</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Redshift">
-<summary><span class="t-title">Amazon Redshift</span></summary>
+<summary><h2 class="t-title">Amazon Redshift</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon Redshift là Data Warehouse sử dụng SQL để phân tích lượng lớn dữ liệu, thực hiện JOIN, Aggregate và tạo báo cáo BI.</p>
@@ -3767,7 +3778,7 @@ Distribution → Dữ liệu được phân bố ở đâu?</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon OpenSearch Service">
-<summary><span class="t-title">Amazon OpenSearch Service</span></summary>
+<summary><h2 class="t-title">Amazon OpenSearch Service</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon OpenSearch Service là Managed Search &amp; Analytics Service, sử dụng Search Index để tìm kiếm nhanh theo nội dung hoặc nhiều trường dữ liệu.</p>
@@ -3804,7 +3815,7 @@ Search &quot;wireless headset&quot; → OpenSearch</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon EMR">
-<summary><span class="t-title">Amazon EMR</span></summary>
+<summary><h2 class="t-title">Amazon EMR</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon EMR (Elastic MapReduce) là dịch vụ xử lý Big Data phân tán, hỗ trợ các Framework như Apache Spark, Hadoop, HBase, Flink và Presto.</p>
@@ -3843,7 +3854,7 @@ Search &quot;wireless headset&quot; → OpenSearch</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon QuickSight">
-<summary><span class="t-title">[Đổi tên] Amazon QuickSight → AWS Quick Sight</span></summary>
+<summary><h2 class="t-title">[Đổi tên] Amazon QuickSight → AWS Quick Sight</h2></summary>
 <div class="body">
 <p>Amazon QuickSight phát triển thành Amazon Quick Suite từ 09/10/2025. Đến 09/11/2026, Amazon Quick được đổi tên thành AWS Quick, trong đó tính năng BI mang tên AWS Quick Sight.</p>
 <p>Các chức năng Dashboard, Visualization và SPICE vẫn được hỗ trợ. Đây là thay đổi tên thương hiệu, không phải ngừng dịch vụ. </p>
@@ -3889,7 +3900,7 @@ Singapore Team → Chỉ xem Row: Region = Singapore</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Glue &amp; Lake Formation">
-<summary><span class="t-title">AWS Glue &amp; Lake Formation</span></summary>
+<summary><h2 class="t-title">AWS Glue &amp; Lake Formation</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Glue</h3>
 <p>AWS Glue là dịch vụ Serverless Data Integration &amp; ETL, giúp khám phá, làm sạch và biến đổi dữ liệu trước khi phân tích.</p>
@@ -3953,7 +3964,7 @@ Athena            → Truy vấn dữ liệu</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Streaming platforms: Amazon MSK &amp; Managed Service for Apache Flink">
-<summary><span class="t-title">Streaming platforms: Amazon MSK &amp; Managed Service for Apache Flink</span></summary>
+<summary><h2 class="t-title">Streaming platforms: Amazon MSK &amp; Managed Service for Apache Flink</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon MSK</h3>
 <p>Amazon MSK (Managed Streaming for Apache Kafka) là dịch vụ Managed Kafka, giúp thu thập, lưu trữ và truyền Streaming Event mà không cần tự vận hành Kafka Broker.</p>
@@ -4010,7 +4021,7 @@ Analytics / S3 / Alert</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Serverless big-data ingestion pipeline">
-<summary><span class="t-title">Serverless big-data ingestion pipeline</span></summary>
+<summary><h2 class="t-title">Serverless big-data ingestion pipeline</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Kiến trúc Serverless Big Data Pipeline giúp thu thập, xử lý, lưu trữ và phân tích lượng lớn dữ liệu mà không cần tự quản lý Ingestion Cluster.</p>
@@ -4070,7 +4081,7 @@ Analytics / S3 / Alert</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Data Pipeline, Amazon MWAA &amp; AWS Data Exchange">
-<summary><span class="t-title">AWS Data Pipeline, Amazon MWAA &amp; AWS Data Exchange</span></summary>
+<summary><h2 class="t-title">AWS Data Pipeline, Amazon MWAA &amp; AWS Data Exchange</h2></summary>
 <div class="body">
 <h3 class="subheading">[Không nhận khách hàng mới] AWS Data Pipeline</h3>
 <p>AWS Data Pipeline không tiếp nhận khách hàng mới từ 25/07/2024. Khách hàng hiện hữu vẫn có thể sử dụng.</p>
@@ -4137,11 +4148,11 @@ Analytics / S3 / Alert</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Artificial-Intelligence_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Machine Learning">Machine Learning &amp; AI</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Artificial-Intelligence_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Machine Learning">Machine Learning &amp; AI</span></h1>
   <div class="content" data-sec="machinelearning" data-content-format="refactored-v2">
 <p>Các dịch vụ AI của AWS cung cấp Model có sẵn để sử dụng qua API. Nếu cần xây dựng và huấn luyện Model riêng, sử dụng SageMaker AI.</p>
 <details class="topic" data-progress-aliases="" data-track="Amazon Rekognition &amp; Textract">
-<summary><span class="t-title">Amazon Rekognition &amp; Textract</span></summary>
+<summary><h2 class="t-title">Amazon Rekognition &amp; Textract</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon Rekognition</h3>
 <p>Dịch vụ AI phân tích hình ảnh và video, hỗ trợ nhận diện vật thể, khuôn mặt, chữ viết và nội dung không phù hợp.</p>
@@ -4171,7 +4182,7 @@ Analytics / S3 / Alert</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Transcribe, Polly &amp; Translate">
-<summary><span class="t-title">Amazon Transcribe, Polly &amp; Translate</span></summary>
+<summary><h2 class="t-title">Amazon Transcribe, Polly &amp; Translate</h2></summary>
 <div class="body">
 <p>Các dịch vụ AI xử lý giọng nói và ngôn ngữ mà không cần tự huấn luyện Model.</p>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Dịch vụ</th><th scope="col">Chức năng</th><th scope="col">Ví dụ</th></tr></thead><tbody><tr><td>Transcribe</td><td>Speech → Text</td><td>Tạo phụ đề, ghi lại cuộc gọi</td></tr>
@@ -4190,7 +4201,7 @@ Analytics / S3 / Alert</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Lex &amp; Amazon Connect">
-<summary><span class="t-title">Amazon Lex &amp; Amazon Connect</span></summary>
+<summary><h2 class="t-title">Amazon Lex &amp; Amazon Connect</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon Lex</h3>
 <p>Dịch vụ xây dựng Chatbot và Voice Bot có khả năng hiểu yêu cầu của người dùng.</p>
@@ -4216,7 +4227,7 @@ Analytics / S3 / Alert</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Comprehend &amp; Comprehend Medical">
-<summary><span class="t-title">Amazon Comprehend &amp; Comprehend Medical</span></summary>
+<summary><h2 class="t-title">Amazon Comprehend &amp; Comprehend Medical</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon Comprehend</h3>
 <p>Sử dụng NLP (Natural Language Processing) để phân tích văn bản, hỗ trợ nhận diện ngôn ngữ, thực thể, cụm từ quan trọng, cảm xúc và thông tin cá nhân.</p>
@@ -4233,7 +4244,7 @@ Comprehend Medical → Phân tích văn bản y tế</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon SageMaker AI">
-<summary><span class="t-title">Amazon SageMaker AI</span></summary>
+<summary><h2 class="t-title">Amazon SageMaker AI</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Managed Machine Learning Service giúp xây dựng, huấn luyện, tối ưu và triển khai Model ML tùy chỉnh.</p>
@@ -4254,7 +4265,7 @@ Comprehend Medical → Phân tích văn bản y tế</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon Kendra &amp; Amazon Personalize">
-<summary><span class="t-title">Amazon Kendra &amp; Amazon Personalize</span></summary>
+<summary><h2 class="t-title">Amazon Kendra &amp; Amazon Personalize</h2></summary>
 <div class="body">
 <h3 class="subheading">[Không nhận khách hàng mới] Amazon Kendra</h3>
 <p>Dịch vụ Intelligent Enterprise Search, giúp tìm kiếm thông tin trong tài liệu doanh nghiệp bằng ngôn ngữ tự nhiên.</p>
@@ -4307,10 +4318,10 @@ Comprehend Medical → Phân tích văn bản y tế</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-CloudWatch_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Aws Monitoring &amp; Audit: CloudWatch, CloudTrail &amp; Config">Monitoring, Audit &amp; Observability</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-CloudWatch_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Aws Monitoring &amp; Audit: CloudWatch, CloudTrail &amp; Config">Monitoring, Audit &amp; Observability</span></h1>
   <div class="content" data-sec="awsmonitoringauditcloudw" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="Amazon CloudWatch: metrics, logs, alarms &amp; insights">
-<summary><span class="t-title">Amazon CloudWatch: metrics, logs, alarms &amp; insights</span></summary>
+<summary><h2 class="t-title">Amazon CloudWatch: metrics, logs, alarms &amp; insights</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon CloudWatch là dịch vụ Monitoring &amp; Observability, giúp theo dõi hiệu năng, trạng thái và lỗi của hệ thống.</p>
@@ -4436,7 +4447,7 @@ Source Account C (OAM Link) ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon EventBridge">
-<summary><span class="t-title">Amazon EventBridge</span></summary>
+<summary><h2 class="t-title">Amazon EventBridge</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon EventBridge là Serverless Event Bus, giúp tiếp nhận, lọc và định tuyến Event đến các dịch vụ cần xử lý.</p>
@@ -4493,7 +4504,7 @@ Source Account C (OAM Link) ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS CloudTrail">
-<summary><span class="t-title">AWS CloudTrail</span></summary>
+<summary><h2 class="t-title">AWS CloudTrail</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS CloudTrail là dịch vụ Audit Logging, ghi lại hoạt động API trong AWS Account từ Console, CLI, SDK và AWS Services.</p>
@@ -4544,7 +4555,7 @@ CloudTrail
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Config &amp; compliance automation">
-<summary><span class="t-title">AWS Config &amp; compliance automation</span></summary>
+<summary><h2 class="t-title">AWS Config &amp; compliance automation</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Config theo dõi cấu hình tài nguyên theo thời gian và kiểm tra tài nguyên có tuân thủ quy tắc đã đặt hay không.</p>
@@ -4590,7 +4601,7 @@ Account C / Region C ──┘         ↓
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS X-Ray &amp; Amazon Managed Grafana">
-<summary><span class="t-title">AWS X-Ray &amp; Amazon Managed Grafana</span></summary>
+<summary><h2 class="t-title">AWS X-Ray &amp; Amazon Managed Grafana</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS X-Ray</h3>
 <p>Dịch vụ Distributed Tracing, giúp theo dõi đường đi của Request qua nhiều Microservice để tìm nguyên nhân gây lỗi hoặc Bottleneck.</p>
@@ -4644,10 +4655,10 @@ Traces  → Request đã đi qua những đâu?</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Key-Management-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="AWS Security &amp; Encryption: KMS, SSM Parameter Store, Shield, WAF">Security, Encryption &amp; Threat Detection</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Key-Management-Service_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="AWS Security &amp; Encryption: KMS, SSM Parameter Store, Shield, WAF">Security, Encryption &amp; Threat Detection</span></h1>
   <div class="content" data-sec="awssecurityencryptionkms" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="AWS encryption patterns &amp; KMS">
-<summary><span class="t-title">AWS encryption patterns &amp; KMS</span></summary>
+<summary><h2 class="t-title">AWS encryption patterns &amp; KMS</h2></summary>
 <div class="body">
 <h3 class="subheading">Các hình thức mã hóa</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Loại</th><th scope="col">Cách hoạt động</th></tr></thead><tbody><tr><td>Encryption in Transit</td><td>Mã hóa dữ liệu khi truyền qua mạng bằng TLS/HTTPS.</td></tr>
@@ -4742,7 +4753,7 @@ Traces  → Request đã đi qua những đâu?</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="SSM Parameter Store &amp; AWS Secrets Manager">
-<summary><span class="t-title">SSM Parameter Store &amp; AWS Secrets Manager</span></summary>
+<summary><h2 class="t-title">SSM Parameter Store &amp; AWS Secrets Manager</h2></summary>
 <div class="body">
 <h3 class="subheading">SSM Parameter Store</h3>
 <p>Lưu trữ Configuration và Secret ngoài Source Code, hỗ trợ Version History, IAM Permission và tổ chức theo Path.</p>
@@ -4789,7 +4800,7 @@ Secret cần tự động Rotate → Secrets Manager</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Certificate Manager (ACM)">
-<summary><span class="t-title">AWS Certificate Manager (ACM)</span></summary>
+<summary><h2 class="t-title">AWS Certificate Manager (ACM)</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>ACM giúp cấp, quản lý và gia hạn TLS Certificate để bảo vệ kết nối HTTPS.</p>
@@ -4824,7 +4835,7 @@ Secret cần tự động Rotate → Secrets Manager</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS CloudHSM">
-<summary><span class="t-title">AWS CloudHSM</span></summary>
+<summary><h2 class="t-title">AWS CloudHSM</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS CloudHSM cung cấp Dedicated Hardware Security Module (HSM) để lưu trữ Key và thực hiện các phép mật mã.</p>
@@ -4851,7 +4862,7 @@ Secret cần tự động Rotate → Secrets Manager</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS WAF, Shield &amp; Firewall Manager">
-<summary><span class="t-title">AWS WAF, Shield &amp; Firewall Manager</span></summary>
+<summary><h2 class="t-title">AWS WAF, Shield &amp; Firewall Manager</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS WAF (Web Application Firewall)</h3>
 <p>Firewall ở Layer 7, giúp lọc HTTP/HTTPS Request trước khi đến ứng dụng.</p>
@@ -4924,7 +4935,7 @@ Firewall Manager → Centralized Security Policy</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon GuardDuty, Inspector &amp; Macie">
-<summary><span class="t-title">Amazon GuardDuty, Inspector &amp; Macie</span></summary>
+<summary><h2 class="t-title">Amazon GuardDuty, Inspector &amp; Macie</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon GuardDuty</h3>
 <p>Dịch vụ Threat Detection, sử dụng Machine Learning, Anomaly Detection và Threat Intelligence để phát hiện hành vi đáng ngờ.</p>
@@ -4974,7 +4985,7 @@ Firewall Manager → Centralized Security Policy</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Security Hub, Amazon Detective &amp; AWS Audit Manager">
-<summary><span class="t-title">AWS Security Hub, Amazon Detective &amp; AWS Audit Manager</span></summary>
+<summary><h2 class="t-title">AWS Security Hub, Amazon Detective &amp; AWS Audit Manager</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Security Hub</h3>
 <p>Tập trung và phân tích các rủi ro bảo mật trong môi trường AWS, giúp ưu tiên những vấn đề cần xử lý.</p>
@@ -5030,10 +5041,10 @@ Firewall Manager → Centralized Security Policy</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_Amazon-Virtual-Private-Cloud_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Networking - VPC">Networking &amp; Hybrid VPC</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_Amazon-Virtual-Private-Cloud_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Networking - VPC">Networking &amp; Hybrid VPC</span></h1>
   <div class="content" data-sec="networkingvpc" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="Amazon VPC foundations: CIDR, subnets &amp; routing">
-<summary><span class="t-title">Amazon VPC foundations: CIDR, subnets &amp; routing</span></summary>
+<summary><h2 class="t-title">Amazon VPC foundations: CIDR, subnets &amp; routing</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon VPC (Virtual Private Cloud) là mạng ảo riêng trong một AWS Region, cho phép kiểm soát dải IP, Subnet, Routing và quyền truy cập mạng.</p>
@@ -5090,7 +5101,7 @@ Firewall Manager → Centralized Security Policy</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="VPC Internet access: IGW, bastion, NAT &amp; IPv6">
-<summary><span class="t-title">VPC Internet access: IGW, bastion, NAT &amp; IPv6</span></summary>
+<summary><h2 class="t-title">VPC Internet access: IGW, bastion, NAT &amp; IPv6</h2></summary>
 <div class="body">
 <h3 class="subheading">Internet Gateway (IGW)</h3>
 <p>Cổng kết nối giữa VPC và Internet, được AWS quản lý Scaling và High Availability.</p>
@@ -5178,7 +5189,7 @@ Private AZ B ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="VPC traffic controls, visibility &amp; AWS Network Firewall">
-<summary><span class="t-title">VPC traffic controls, visibility &amp; AWS Network Firewall</span></summary>
+<summary><h2 class="t-title">VPC traffic controls, visibility &amp; AWS Network Firewall</h2></summary>
 <div class="body">
 <h3 class="subheading">Security Group vs Network ACL (NACL)</h3>
 <p>Cả hai đều kiểm soát Traffic nhưng hoạt động ở các phạm vi khác nhau.</p>
@@ -5251,7 +5262,7 @@ Rule *   → Deny All</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="VPC private connectivity: peering &amp; endpoints">
-<summary><span class="t-title">VPC private connectivity: peering &amp; endpoints</span></summary>
+<summary><h2 class="t-title">VPC private connectivity: peering &amp; endpoints</h2></summary>
 <div class="body">
 <h3 class="subheading">VPC Peering</h3>
 <p>Kết nối trực tiếp hai VPC để tài nguyên giao tiếp bằng Private IP mà không cần Internet.</p>
@@ -5335,7 +5346,7 @@ VPC C → Service C ──┘</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Hybrid &amp; transit networking: VPN, Direct Connect &amp; Transit Gateway">
-<summary><span class="t-title">Hybrid &amp; transit networking: VPN, Direct Connect &amp; Transit Gateway</span></summary>
+<summary><h2 class="t-title">Hybrid &amp; transit networking: VPN, Direct Connect &amp; Transit Gateway</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Site-to-Site VPN</h3>
 <p>Kết nối mạng On-premises với AWS thông qua IPsec Tunnel được mã hóa, thường đi qua Internet.</p>
@@ -5507,10 +5518,10 @@ On-premises ────┤                 ├── TGW
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Elastic-Disaster-Recovery_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Disaster Recovery &amp; Migrations">Disaster Recovery &amp; Migrations</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Elastic-Disaster-Recovery_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Disaster Recovery &amp; Migrations">Disaster Recovery &amp; Migrations</span></h1>
   <div class="content" data-sec="disasterrecoverymigratio" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="Disaster Recovery: RPO, RTO &amp; recovery strategies">
-<summary><span class="t-title">Disaster Recovery: RPO, RTO &amp; recovery strategies</span></summary>
+<summary><h2 class="t-title">Disaster Recovery: RPO, RTO &amp; recovery strategies</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Disaster Recovery (DR) là chiến lược khôi phục ứng dụng và dữ liệu sau sự cố lớn như mất Region, Data Center hoặc ransomware.</p>
@@ -5580,7 +5591,7 @@ Failover    → Chuyển hệ thống sang nơi dự phòng</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Elastic Disaster Recovery (DRS)">
-<summary><span class="t-title">AWS Elastic Disaster Recovery (DRS)</span></summary>
+<summary><h2 class="t-title">AWS Elastic Disaster Recovery (DRS)</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS DRS liên tục sao chép dữ liệu Server sang AWS để khởi chạy Recovery EC2 khi hệ thống nguồn gặp sự cố.</p>
@@ -5623,7 +5634,7 @@ Launch Recovery EC2 + EBS</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS DMS &amp; SCT: database migrations">
-<summary><span class="t-title">AWS DMS &amp; SCT: database migrations</span></summary>
+<summary><h2 class="t-title">AWS DMS &amp; SCT: database migrations</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Database Migration Service (DMS)</h3>
 <p>Dịch vụ chuyển dữ liệu Database giữa On-premises, AWS và các hệ thống được hỗ trợ với downtime thấp.</p>
@@ -5681,7 +5692,7 @@ Launch Recovery EC2 + EBS</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Backup &amp; Backup Vault Lock">
-<summary><span class="t-title">AWS Backup &amp; Backup Vault Lock</span></summary>
+<summary><h2 class="t-title">AWS Backup &amp; Backup Vault Lock</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Backup là dịch vụ quản lý và tự động hóa Backup tập trung cho nhiều AWS Service như EC2, EBS, RDS, Aurora, DynamoDB, S3, EFS và FSx.</p>
@@ -5735,7 +5746,7 @@ Continuous Backup → Có thể Restore về 10:36</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Application Discovery Service &amp; Application Migration Service (MGN)">
-<summary><span class="t-title">AWS Application Discovery Service &amp; Application Migration Service (MGN)</span></summary>
+<summary><h2 class="t-title">AWS Application Discovery Service &amp; Application Migration Service (MGN)</h2></summary>
 <div class="body">
 <h3 class="subheading">[Không nhận khách hàng mới] AWS Application Discovery Service</h3>
 <p>Thu thập thông tin Server On-premises trước khi Migration, bao gồm CPU, RAM, Disk, Utilization và Dependencies.</p>
@@ -5798,7 +5809,7 @@ AWS Transform → Migration &amp; Modernization bằng AI</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Hybrid migration: VM Import/Export, bulk transfer &amp; VMware Cloud on AWS">
-<summary><span class="t-title">Hybrid migration: VM Import/Export, bulk transfer &amp; VMware Cloud on AWS</span></summary>
+<summary><h2 class="t-title">Hybrid migration: VM Import/Export, bulk transfer &amp; VMware Cloud on AWS</h2></summary>
 <div class="body">
 <h3 class="subheading">VM Import/Export</h3>
 <p>Cho phép Import VM Image từ On-premises thành AMI để chạy trên EC2 hoặc Export VM đáp ứng điều kiện hỗ trợ về môi trường bên ngoài.</p>
@@ -5843,7 +5854,7 @@ AWS Transform → Migration &amp; Modernization bằng AI</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Bảng nhớ nhanh AWS Backup — SAA-C03">
-<summary><span class="t-title">Bảng nhớ nhanh AWS Backup — SAA-C03</span></summary>
+<summary><h2 class="t-title">Bảng nhớ nhanh AWS Backup — SAA-C03</h2></summary>
 <div class="body">
 <h3 class="subheading">Các cơ chế Backup</h3>
 <div class="table-wrap"><table class="study-table"><thead><tr><th scope="col">Dịch vụ</th><th scope="col">Chức năng</th><th scope="col">Retention</th></tr></thead><tbody><tr><td>RDS Automated Backup</td><td>Backup + Transaction Logs + PITR</td><td>0–35 ngày với DB Instance</td></tr>
@@ -5900,10 +5911,10 @@ DLM        → Quản lý EBS Snapshot và EBS-backed AMI</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch_AWS-Well-Architected-Tool_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="White Paper and Architectures">Well-Architected &amp; Trusted Advisor</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch_AWS-Well-Architected-Tool_48.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="White Paper and Architectures">Well-Architected &amp; Trusted Advisor</span></h1>
   <div class="content" data-sec="whitepaperandarchitectur" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="AWS Well-Architected Framework &amp; Tool">
-<summary><span class="t-title">AWS Well-Architected Framework &amp; Tool</span></summary>
+<summary><h2 class="t-title">AWS Well-Architected Framework &amp; Tool</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Well-Architected Framework là bộ nguyên tắc giúp đánh giá và cải thiện kiến trúc hệ thống theo AWS Best Practices.</p>
@@ -5928,7 +5939,7 @@ DLM        → Quản lý EBS Snapshot và EBS-backed AMI</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Trusted Advisor">
-<summary><span class="t-title">AWS Trusted Advisor</span></summary>
+<summary><h2 class="t-title">AWS Trusted Advisor</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Trusted Advisor tự động kiểm tra môi trường AWS và đưa ra khuyến nghị giúp tối ưu chi phí, bảo mật, hiệu năng và khả năng chịu lỗi.</p>
@@ -5973,10 +5984,10 @@ Right-sizing tài nguyên  → Compute Optimizer</code></pre>
     <button class="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Tất cả dịch vụ</span></button>
     <div class="sec-actions"><button class="expand-btn" type="button">Mở tất cả</button></div>
   </div>
-  <h2><img class="service-icon" src="/assets/icons/Arch-Category_Management-Tools_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Other Services">Governance, Cost &amp; Other Services</span></h2>
+  <h1><img class="service-icon" src="/assets/icons/Arch-Category_Management-Tools_64.svg" alt="" width="40" height="40" decoding="async"><span class="sec-title" data-sec-title="Other Services">Governance, Cost &amp; Other Services</span></h1>
   <div class="content" data-sec="otherservices" data-content-format="refactored-v2">
 <details class="topic" data-progress-aliases="" data-track="AWS CloudFormation">
-<summary><span class="t-title">AWS CloudFormation</span></summary>
+<summary><h2 class="t-title">AWS CloudFormation</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS CloudFormation là dịch vụ Infrastructure as Code (IaC), cho phép tạo, cập nhật và quản lý hạ tầng AWS bằng file YAML/JSON thay vì cấu hình thủ công.</p>
@@ -6014,7 +6025,7 @@ CloudFormation Stack
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon SES &amp; Amazon Pinpoint">
-<summary><span class="t-title">Amazon SES &amp; Amazon Pinpoint</span></summary>
+<summary><h2 class="t-title">Amazon SES &amp; Amazon Pinpoint</h2></summary>
 <div class="body">
 <h3 class="subheading">Amazon SES</h3>
 <p>Amazon SES (Simple Email Service) là dịch vụ gửi và nhận Email cho ứng dụng mà không cần tự vận hành Mail Server.</p>
@@ -6044,7 +6055,7 @@ CloudFormation Stack
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Systems Manager">
-<summary><span class="t-title">AWS Systems Manager</span></summary>
+<summary><h2 class="t-title">AWS Systems Manager</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Systems Manager (SSM) giúp quản trị tập trung EC2 và Server On-premises, thực hiện các tác vụ vận hành mà không cần đăng nhập thủ công từng máy.</p>
@@ -6093,7 +6104,7 @@ CloudFormation Stack
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Cost Explorer, Budgets &amp; Cost Anomaly Detection">
-<summary><span class="t-title">AWS Cost Explorer, Budgets &amp; Cost Anomaly Detection</span></summary>
+<summary><h2 class="t-title">AWS Cost Explorer, Budgets &amp; Cost Anomaly Detection</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Cost Explorer</h3>
 <p>Phân tích chi phí và mức sử dụng AWS theo Service, Account, Region hoặc Tag.</p>
@@ -6150,7 +6161,7 @@ Cost Explorer
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Outposts">
-<summary><span class="t-title">AWS Outposts</span></summary>
+<summary><h2 class="t-title">AWS Outposts</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Outposts đưa phần cứng và hạ tầng AWS vào Data Center của doanh nghiệp, cho phép chạy các AWS Resource được hỗ trợ ngay tại On-premises.</p>
@@ -6169,7 +6180,7 @@ Storage Gateway → Kết nối Storage On-premises với AWS</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Batch">
-<summary><span class="t-title">AWS Batch</span></summary>
+<summary><h2 class="t-title">AWS Batch</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Batch tự động xếp hàng, lập lịch và cấp Compute để chạy Batch Jobs mà không cần tự xây dựng hệ thống Job Scheduler.</p>
@@ -6199,7 +6210,7 @@ Lambda    → Chạy Function theo Event</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon AppFlow">
-<summary><span class="t-title">Amazon AppFlow</span></summary>
+<summary><h2 class="t-title">Amazon AppFlow</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Amazon AppFlow là Managed Integration Service, giúp chuyển dữ liệu giữa SaaS Application và AWS mà không cần tự viết nhiều Integration Code.</p>
@@ -6217,7 +6228,7 @@ DMS     → Migration và Replication Database</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Amplify">
-<summary><span class="t-title">AWS Amplify</span></summary>
+<summary><h2 class="t-title">AWS Amplify</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS Amplify giúp xây dựng và triển khai Web/Mobile Application nhanh hơn, hỗ trợ Frontend Hosting, CI/CD và tích hợp Serverless Backend.</p>
@@ -6236,7 +6247,7 @@ DMS     → Migration và Replication Database</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="Amazon EventBridge Scheduler">
-<summary><span class="t-title">Amazon EventBridge Scheduler</span></summary>
+<summary><h2 class="t-title">Amazon EventBridge Scheduler</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>Managed Scheduler giúp kích hoạt AWS Service theo thời gian mà không cần duy trì Cron Server.</p>
@@ -6256,7 +6267,7 @@ Batch Scheduling      → Chọn Job nào được chạy trước</code></pre>
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS AppConfig">
-<summary><span class="t-title">AWS AppConfig</span></summary>
+<summary><h2 class="t-title">AWS AppConfig</h2></summary>
 <div class="body">
 <h3 class="subheading">Tổng quan</h3>
 <p>AWS AppConfig giúp triển khai Configuration và Feature Flags an toàn mà không cần Build/Deploy lại Code, nếu ứng dụng đã tích hợp cơ chế đọc cấu hình động.</p>
@@ -6280,7 +6291,7 @@ CloudWatch Monitoring
 </div>
 </details>
 <details class="topic" data-progress-aliases="" data-track="AWS Service Catalog, License Manager &amp; AWS Managed Services (AMS)">
-<summary><span class="t-title">AWS Service Catalog, License Manager &amp; AWS Managed Services (AMS)</span></summary>
+<summary><h2 class="t-title">AWS Service Catalog, License Manager &amp; AWS Managed Services (AMS)</h2></summary>
 <div class="body">
 <h3 class="subheading">AWS Service Catalog</h3>
 <p>Cung cấp danh mục hạ tầng đã được quản trị viên phê duyệt, giúp Developer tự triển khai tài nguyên đúng tiêu chuẩn doanh nghiệp.</p>
@@ -6335,8 +6346,8 @@ CloudWatch Monitoring
 </section>
 
 
-</div>
-<script src="/assets/app.mjs" type="module"></script>
-<script src="/assets/analytics.mjs" type="module"></script>
+</main>
+<script src="/assets/app.mjs?v=109d8904b8" type="module"></script>
+<script src="/assets/analytics.mjs?v=87c270a8c8" type="module"></script>
 <script id="catalog" type="application/json">[{"hash":"iam","el":"sec-iam","key":"IAM","name":"IAM","domain":"security","domainLabel":"Danh tính và bảo mật","desc":"Global Infrastructure, Users, Groups, Roles, Policies & STS","icon":"/assets/icons/Arch_AWS-Identity-and-Access-Management_48.svg"},{"hash":"iamadvanced","el":"sec-iamadvanced","key":"IAM - Advanced","name":"IAM - Advanced","domain":"security","domainLabel":"Danh tính và bảo mật","desc":"Organizations, SCP, Identity Center, AD, SAML/SCIM & Control Tower","icon":"/assets/icons/Arch_AWS-Organizations_48.svg"},{"hash":"ec2","el":"sec-ec2","key":"EC2","name":"EC2","domain":"compute","domainLabel":"Điện toán và container","desc":"Instances, Lifecycle, Hibernate, ENA/EFA, RI/Spot, Placement & Local Zones","icon":"/assets/icons/Arch_Amazon-EC2_48.svg"},{"hash":"ebs","el":"sec-ebs","key":"EBS","name":"EBS & EFS","domain":"storage","domainLabel":"Lưu trữ","desc":"EBS Volumes, IOPS/RAID, Snapshots, Archive/Lock, EFS Classes & Modes","icon":"/assets/icons/Arch_Amazon-Elastic-Block-Store_48.svg"},{"hash":"alb","el":"sec-alb","key":"ALB & ASG","name":"ALB, ASG & Beanstalk","domain":"compute","domainLabel":"Điện toán và container","desc":"ALB, NLB, GWLB, Auto Scaling Policies, Elastic Beanstalk & App Runner","icon":"/assets/icons/Arch_Elastic-Load-Balancing_48.svg"},{"hash":"rdsauroraelasticcache","el":"sec-rdsauroraelasticcache","key":"RDS + Aurora + ElasticCache","name":"RDS, Aurora & ElastiCache","domain":"database","domainLabel":"Cơ sở dữ liệu và phân tích","desc":"Multi-AZ, Replicas, Aurora I/O-Optimized, IAM DB Auth, RDS Proxy & Cache","icon":"/assets/icons/Arch_Amazon-RDS_48.svg"},{"hash":"databases","el":"sec-databases","key":"Databases","name":"Purpose-Built Databases","domain":"database","domainLabel":"Cơ sở dữ liệu và phân tích","desc":"DocumentDB, Amazon Neptune (SPARQL/Gremlin), Timestream & Keyspaces","icon":"/assets/icons/Arch-Category_Databases_64.svg"},{"hash":"route53","el":"sec-route53","key":"Route 53","name":"Route 53 & Hybrid DNS","domain":"network","domainLabel":"Mạng và phân phối nội dung","desc":"Hosted Zones, Alias, Routing Policies, Health Checks & Resolver Rules","icon":"/assets/icons/Arch_Amazon-Route-53_48.svg"},{"hash":"s3","el":"sec-s3","key":"S3","name":"Amazon S3","domain":"storage","domainLabel":"Lưu trữ","desc":"Storage Classes, Lifecycle, Replication, Object Lock, Encryption & Access Points","icon":"/assets/icons/Arch_Amazon-Simple-Storage-Service_48.svg"},{"hash":"cloudfrontawsglobalaccel","el":"sec-cloudfrontawsglobalaccel","key":"Cloud Front & AWS Global Accelerator","name":"CloudFront & Global Accelerator","domain":"network","domainLabel":"Mạng và phân phối nội dung","desc":"Edge Caching, OAC, Signed URL/Cookies, Streaming, Compression & Anycast","icon":"/assets/icons/Arch_Amazon-CloudFront_48.svg"},{"hash":"awsstorageextras","el":"sec-awsstorageextras","key":"AWS Storage Extras","name":"AWS Storage Extras","domain":"storage","domainLabel":"Lưu trữ","desc":"Snow Family, FSx (Windows/Lustre/ONTAP/OpenZFS), Storage Gateway & Transfer","icon":"/assets/icons/Arch-Category_Storage_64.svg"},{"hash":"sqssnskinesisactivemq","el":"sec-sqssnskinesisactivemq","key":"SQS, SNS, Kinesis, Active MQ","name":"SQS, SNS, Kinesis & Amazon MQ","domain":"ops","domainLabel":"Tích hợp, vận hành và kiến trúc","desc":"Decoupling Queues, FIFO Deduplication, Fan-out, Data Streams & Firehose","icon":"/assets/icons/Arch-Category_Application-Integration_64.svg"},{"hash":"ecsfargateecreks","el":"sec-ecsfargateecreks","key":"ECS, Fargate, ECR & EKS","name":"ECS, Fargate, ECR & EKS","domain":"compute","domainLabel":"Điện toán và container","desc":"Container Compute Modes, Task Placement, ECR Scanning, EKS Scaling & Endpoints","icon":"/assets/icons/Arch_Amazon-Elastic-Container-Service_48.svg"},{"hash":"severlessoverview","el":"sec-severlessoverview","key":"Severless Overview","name":"Serverless Overview","domain":"compute","domainLabel":"Điện toán và container","desc":"Lambda (Layers/SnapStart/VPC), DynamoDB, API Gateway, AppSync, Step Functions & Cognito","icon":"/assets/icons/Arch_AWS-Lambda_48.svg"},{"hash":"dataanalytics","el":"sec-dataanalytics","key":"Data & Analytics","name":"Data & Analytics","domain":"database","domainLabel":"Cơ sở dữ liệu và phân tích","desc":"Athena, Redshift/Spectrum, OpenSearch, EMR, QuickSight, Glue, MSK/Flink & MWAA","icon":"/assets/icons/Arch-Category_Analytics_64.svg"},{"hash":"machinelearning","el":"sec-machinelearning","key":"Machine Learning","name":"Machine Learning & AI","domain":"database","domainLabel":"Cơ sở dữ liệu và phân tích","desc":"Rekognition, Textract, Transcribe/Polly, Lex/Connect, Comprehend, SageMaker & Kendra","icon":"/assets/icons/Arch-Category_Artificial-Intelligence_64.svg"},{"hash":"awsmonitoringauditcloudw","el":"sec-awsmonitoringauditcloudw","key":"Aws Monitoring & Audit: CloudWatch, CloudTrail & Config","name":"Monitoring, Audit & Observability","domain":"ops","domainLabel":"Tích hợp, vận hành và kiến trúc","desc":"CloudWatch (Alarms/OAM), EventBridge, CloudTrail, Config Aggregator, X-Ray & Grafana","icon":"/assets/icons/Arch_Amazon-CloudWatch_48.svg"},{"hash":"awssecurityencryptionkms","el":"sec-awssecurityencryptionkms","key":"AWS Security & Encryption: KMS, SSM Parameter Store, Shield, WAF","name":"Security, Encryption & Threat Detection","domain":"security","domainLabel":"Danh tính và bảo mật","desc":"KMS (BYOK/XKS), Secrets, ACM, CloudHSM, WAF/Shield, GuardDuty, Security Hub & Audit","icon":"/assets/icons/Arch_AWS-Key-Management-Service_48.svg"},{"hash":"networkingvpc","el":"sec-networkingvpc","key":"Networking - VPC","name":"Networking & Hybrid VPC","domain":"network","domainLabel":"Mạng và phân phối nội dung","desc":"CIDR, NAT, SG/NACL/Firewall, Peering, PrivateLink, VPC Lattice, VPN, DXGW & TGW","icon":"/assets/icons/Arch_Amazon-Virtual-Private-Cloud_48.svg"},{"hash":"disasterrecoverymigratio","el":"sec-disasterrecoverymigratio","key":"Disaster Recovery & Migrations","name":"Disaster Recovery & Migrations","domain":"ops","domainLabel":"Tích hợp, vận hành và kiến trúc","desc":"RPO/RTO Strategies, Elastic DRS, DMS/SCT, AWS Backup, Discovery, MGN & VMware","icon":"/assets/icons/Arch_AWS-Elastic-Disaster-Recovery_48.svg"},{"hash":"whitepaperandarchitectur","el":"sec-whitepaperandarchitectur","key":"White Paper and Architectures","name":"Well-Architected & Trusted Advisor","domain":"ops","domainLabel":"Tích hợp, vận hành và kiến trúc","desc":"6 Pillars của AWS Well-Architected Framework, Workload Reviews & Trusted Advisor","icon":"/assets/icons/Arch_AWS-Well-Architected-Tool_48.svg"},{"hash":"otherservices","el":"sec-otherservices","key":"Other Services","name":"Governance, Cost & Other Services","domain":"ops","domainLabel":"Tích hợp, vận hành và kiến trúc","desc":"CloudFormation, SSM/AppConfig, Billing/Savings Plans, Service Catalog, Batch & Outposts","icon":"/assets/icons/Arch-Category_Management-Tools_64.svg"}]</script></body>
 </html>

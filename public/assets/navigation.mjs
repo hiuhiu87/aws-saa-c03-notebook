@@ -3,8 +3,9 @@ import { renderSearch } from "./search.mjs";
 import { t } from "./i18n.mjs";
 function route(){
   const h=location.hash.replace("#/","").replace("#","");
-  if(h&&!SECTIONS.some(s=>s.hash===h)){location.hash="";return;}
+  if(h&&h!=="review"&&!SECTIONS.some(s=>s.hash===h)){location.hash="";return;}
   document.getElementById("home").classList.toggle("active",!h);
+  document.dispatchEvent(new CustomEvent("study:route",{detail:{hash:h}}));
   SECTIONS.forEach(s=>document.getElementById(s.el).classList.toggle("active",s.hash===h));
   window.scrollTo(0,0);
   renderStudyToc();
@@ -50,21 +51,40 @@ function updateTocActive(){
     if(target?.getClientRects().length&&target.getBoundingClientRect().top<=top)current=link;
   }
   for(let group=current?.closest(".toc-group");group;group=group.parentElement.closest(".toc-group")){
-    if(!group.open)current=group.querySelector(":scope > summary .toc-link");
+    if(!isGroupOpen(group))current=group.querySelector(":scope > .toc-row .toc-link");
   }
   for(const link of links){
     if(link===current)link.setAttribute("aria-current","location");
     else link.removeAttribute("aria-current");
   }
 }
+/* A topic in the TOC: a separate expand/collapse button next to the jump link
+   (a link nested inside <summary> is an interactive control inside another). */
+let tocGroupSeq=0;
+const isGroupOpen=group=>group.classList.contains("is-open");
+function setGroupOpen(group,open){
+  group.classList.toggle("is-open",open);
+  group.querySelector(":scope > .toc-row .toc-toggle").setAttribute("aria-expanded",String(open));
+  group.lastElementChild.hidden=!open;
+}
+function tocGroup(link,title){
+  const id=`toc-children-${tocGroupSeq+=1}`;
+  const toggle=document.createElement("button");toggle.type="button";toggle.className="toc-toggle";
+  toggle.setAttribute("aria-controls",id);toggle.setAttribute("aria-label",t("tocToggle",title));
+  const row=document.createElement("div");row.className="toc-row";row.append(toggle,link);
+  const children=document.createElement("div");children.className="toc-children";children.id=id;
+  const group=document.createElement("div");group.className="toc-group";group.append(row,children);
+  toggle.onclick=()=>{setGroupOpen(group,!isGroupOpen(group));updateTocActive();};
+  return group;
+}
 function renderStudyToc(){
   const section=document.querySelector(".section.active");
   const entries=document.getElementById("tocEntries");
   entries.replaceChildren();
-  const nodes=section?[...section.querySelectorAll(".content details,.content :is(h1,h2,h3,h4,h5,h6)")]:[];
+  const nodes=section?[...section.querySelectorAll(".content details:not(.lesson-note),.content :is(h1,h2,h3,h4,h5,h6):not(.t-title)")]:[];
   document.getElementById("tocBtn").hidden=!nodes.length;
   if(!nodes.length){setTocOpen(false);return;}
-  document.getElementById("tocPage").textContent=section.querySelector("h2").textContent.trim();
+  document.getElementById("tocPage").textContent=section.querySelector(":scope > h1").textContent.trim();
   const containers=new Map();
   for(const node of nodes){
     const isTopic=node.tagName==="DETAILS";
@@ -77,11 +97,10 @@ function renderStudyToc(){
     button._tocTarget=target;
     button.className="toc-link"+(/^H[4-6]$/.test(node.tagName)?" toc-sub":"");button.textContent=title;
     if(isTopic){
-      const group=document.createElement("details");group.className="toc-group";group.open=node.open;
-      const summary=document.createElement("summary");summary.appendChild(button);
-      const children=document.createElement("div");children.className="toc-children";
-      group.appendChild(summary);group.appendChild(children);parent.appendChild(group);containers.set(node,children);
-      button.onclick=e=>{e.preventDefault();group.open=true;revealTocTarget(target,button);};
+      const group=tocGroup(button,title);
+      parent.appendChild(group);containers.set(node,group.lastElementChild);
+      setGroupOpen(group,node.open);
+      button.onclick=()=>{setGroupOpen(group,true);revealTocTarget(target,button);};
     }else{parent.appendChild(button);button.onclick=()=>revealTocTarget(target,button);}
   }
 }

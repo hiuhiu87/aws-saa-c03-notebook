@@ -1,3 +1,4 @@
+import { extraVi, extraEn } from "./i18n-extra.mjs";
 export const messages = {
   vi: {
     domain_all: "Tất cả dịch vụ", domain_security: "Danh tính và bảo mật", domain_compute: "Điện toán và container",
@@ -8,6 +9,8 @@ export const messages = {
     searchHelp: "Gõ tên dịch vụ hoặc từ khóa (hỗ trợ không dấu và nhiều từ khóa, tìm cả trong các mục đang đóng).",
     noResults: "Không tìm thấy kết quả cho ‘{0}’", clearSearch: "Xóa tìm kiếm",
     matches: "{0} khớp", moreMatches: "+{0} đoạn khớp khác trong chủ đề này", searching: "Đang tìm…", topics: "{0} chủ đề",
+    ...studyVi(),
+    ...extraVi(),
   },
   en: {
     domain_all: "All services", domain_security: "Identity & Security", domain_compute: "Compute & Containers",
@@ -18,11 +21,150 @@ export const messages = {
     searchHelp: "Enter a service name or keywords. Search supports multiple terms and includes collapsed topics.",
     noResults: "No results for ‘{0}’", clearSearch: "Clear search",
     matches: "{0} matches", moreMatches: "+{0} more matching passages in this topic", searching: "Searching…", topics: "{0} topics",
+    ...studyEn(),
+    ...extraEn(),
   },
 };
 
+// Study & review strings (function declarations are hoisted, so they can be spread above).
+function studyVi() {
+  return {
+    studyActions: "Học chủ đề này", bookmark: "Cần ôn lại", bookmarked: "★ Cần ôn lại",
+    topicCards: "Flashcard ({0})", sectionQuiz: "Quiz phần này", learnedCount: "{0}/{1} đã học",
+    recallOn: "Che đáp án", recallOff: "Hiện lại bảng", recallHintOff: "Che nội dung bảng để tự nhớ lại trước khi xem",
+    recallHintOn: "Bấm (hoặc Enter) vào ô bị che để xem đáp án",
+    hubTitle: "Học & ôn tập", 
+    reviewDue: "Ôn {0} thẻ đến hạn", openReview: "Mở trang ôn tập →",
+    statLearned: "Chủ đề đã học", statDue: "Thẻ đến hạn", statMastered: "Thẻ đã thuộc (≥21 ngày)", statStreak: "Ngày học liên tiếp",
+    statAccuracy: "Độ chính xác quiz", 
+    reviewTitle: "Ôn tập", reviewLead: "Flashcard lặp lại ngắt quãng và câu hỏi trắc nghiệm được tạo từ bảng so sánh và phần tóm tắt của sổ tay. Tiến độ lưu trên trình duyệt này.",
+    builderTitle: "Tạo phiên ôn tập", modeLabel: "Hình thức", modeCards: "Flashcard", modeQuiz: "Trắc nghiệm",
+    scopeLabel: "Phạm vi", scopeAll: "Tất cả", scopeBookmarked: "Chủ đề cần ôn lại", scopeLearned: "Chủ đề đã học",
+    scopeWrong: "Câu từng làm sai", scopeDomains: "Theo miền", scopeSections: "Theo phần", countLabel: "Số lượng",
+    dueOnly: "Chỉ thẻ đến hạn", start: "Bắt đầu", availableItems: "{0} mục khả dụng",
+    heatTitle: "Hoạt động", heatCell: "{0}: {1} lượt", heatSummary: "{0} ngày có học trong {1} tuần gần đây", less: "Ít", more: "Nhiều",
+    masteryTitle: "Tiến độ theo phần", masteryMeta: "{0}/{1} chủ đề · {2}/{3} thẻ đã học",
+    weakTopics: "Chủ đề hay sai", missCount: "{0} lần sai", drillWrong: "Luyện lại {0} câu sai", emptyWrong: "Chưa có câu sai nào. Làm quiz để tìm điểm yếu.",
+    bookmarkList: "Chủ đề cần ôn lại", emptyBookmarks: "Bấm “Cần ôn lại” ở cuối chủ đề để thêm vào đây.", reviewBookmarks: "Flashcard các chủ đề này",
+    backup: "Sao lưu tiến độ", storageNote: "Tiến độ chỉ lưu trên trình duyệt này. Xuất file để chuyển sang máy khác.",
+    exportBtn: "Xuất file", importBtn: "Nhập file", resetBtn: "Xóa tiến độ", resetConfirm: "Xóa toàn bộ tiến độ học và ôn tập? Thao tác này không hoàn tác được.",
+    importOk: "Đã nhập tiến độ.", importFail: "Không nhập được file: {0}",
+    progressOf: "{0}/{1}", exit: "Kết thúc", showAnswer: "Hiện đáp án", gradePrompt: "Bạn nhớ thẻ này thế nào?",
+    gradeAgain: "Quên", gradeHard: "Khó", gradeGood: "Nhớ", gradeEasy: "Dễ", openInNotes: "Xem trong sổ tay",
+    cardKeys: "Phím: Space lật thẻ · 1–4 chấm điểm", quizKeys: "Phím: 1–4 chọn đáp án · Enter câu tiếp",
+    practiceAhead: "Không có thẻ đến hạn hoặc thẻ mới — đang ôn trước các thẻ sắp tới.", summarySource: "Tóm tắt",
+    qKey: "Mục nào khớp với mô tả sau?", qKeyLabelled: "{0} nào khớp với mô tả sau?", qColumn: "Đặc điểm sau thuộc về lựa chọn nào?", qNeed: "Với yêu cầu sau, nên chọn giải pháp nào?", qScenario: "Tình huống sau nên dùng lựa chọn nào?", qScenarioLabelled: "Tình huống sau nên dùng {0} nào?", whyTitle: "Vì sao?",
+    choices: "Các đáp án", correct: "Chính xác!", incorrect: "Chưa đúng — đáp án: {0}", next: "Câu tiếp", finish: "Xem kết quả",
+    resultScore: "{0}/{1} câu đúng", perfectScore: "Tuyệt vời, không sai câu nào!", missedList: "Câu sai trong phiên",
+    retryMissed: "Làm lại {0} câu sai", cardsDone: "Đã ôn {0} thẻ", newSession: "Phiên mới", backHub: "Về trang ôn tập",
+    emptySession: "Không có mục nào trong phạm vi này.",
+    // Learning path & onboarding
+    stageLabel: "Giai đoạn {0}: {1}",
+    stage_foundation: "Nền móng", stage_foundation_goal: "Hạ tầng toàn cầu của AWS, quản lý quyền truy cập với IAM, máy chủ EC2 và ổ đĩa EBS/EFS.",
+    stage_scale: "Ứng dụng chịu tải", stage_scale_goal: "Cân bằng tải, tự động co giãn, cơ sở dữ liệu quan hệ, bộ nhớ đệm và DNS với Route 53.",
+    stage_storage: "Lưu trữ & phân phối", stage_storage_goal: "Amazon S3, phân phối nội dung với CloudFront và các dịch vụ lưu trữ, di chuyển dữ liệu khác.",
+    stage_network: "Mạng & bảo mật", stage_network_goal: "Thiết kế VPC, kết nối hybrid, mã hóa với KMS, phát hiện mối đe dọa và quản trị nhiều tài khoản.",
+    stage_modern: "Kiến trúc hiện đại", stage_modern_goal: "Hàng đợi và sự kiện, container, serverless và các cơ sở dữ liệu chuyên dụng.",
+    stage_ops: "Vận hành & sẵn sàng thi", stage_ops_goal: "Giám sát, phân tích dữ liệu, ML, khôi phục thảm họa, Well-Architected và tối ưu chi phí.",
+    howtoTitle: "Cách học trong 4 bước",
+    howto_read_title: "Đọc một bài ngắn", howto_read_desc: "Mỗi bài 2–10 phút. Bấm vào tiêu đề bài để mở, đọc bảng và sơ đồ.",
+    howto_check_title: "Tự kiểm tra ngay", howto_check_desc: "Làm 5 câu trắc nghiệm cuối bài. Sai cũng không sao — xem phần “Vì sao?”.",
+    howto_next_title: "Bấm “Đã hiểu — sang bài tiếp”", howto_next_desc: "Bài được đánh dấu đã học và bài tiếp theo tự mở ra.",
+    howto_review_title: "Ôn lại mỗi ngày", howto_review_desc: "Flashcard tự nhắc đúng lúc bạn sắp quên. Chỉ ôn những bài đã học.",
+    heroNewEyebrow: "Bắt đầu từ đây", heroNewTitle: "Học AWS SAA-C03 từ con số 0",
+    heroNewLead: "{0} bài ngắn, xếp theo {1} giai đoạn từ cơ bản đến nâng cao. Mỗi ngày chỉ cần 2–3 bài.",
+    heroNewNote: "Không cần tài khoản. Tiến độ tự lưu trên trình duyệt này.",
+    startLesson: "Bắt đầu bài {0}", continueLesson: "Học bài {0}", lessonMeta: "{0} · khoảng {1} phút học",
+    heroNextEyebrow: "Bài tiếp theo · {0}", lessonMetaNumbered: "Bài {0}/{1} · {2} · khoảng {3} phút học",
+    heroDoneEyebrow: "Hoàn thành lộ trình", heroDoneTitle: "Bạn đã học hết {0} bài!", heroDoneLead: "Giờ là lúc ôn thật chắc: làm quiz theo từng phần và luyện lại các câu hay sai.",
+    quizLearned: "Kiểm tra bài đã học ({0} câu)", dailyGoal: "Mục tiêu hôm nay", dailyGoalValue: "{0}/{1} bài", pathProgress: "Tiến độ lộ trình",
+    stageDone: "Hoàn thành", stageCurrent: "Đang học", stageTodo: "Chưa bắt đầu", stageMeta: "{0}/{1} bài · khoảng {2} phút",
+    roadmapTitle: "Lộ trình học", roadmapLead: "{0} giai đoạn · {1} bài · khoảng {2} giờ học. Học theo thứ tự để kiến thức sau dựa trên kiến thức trước.",
+    browseTitle: "Tra cứu theo dịch vụ", browseLead: "Đã biết mình cần gì? Mở thẳng một dịch vụ để tra cứu.",
+    lessonNumber: "Bài {0}/{1}", readingTime: "khoảng {0} phút học",
+    lessonPromptQuiz: "Đọc xong rồi? Tự kiểm tra nhanh trước khi sang bài tiếp.", lessonPrompt: "Đọc xong rồi? Đánh dấu và sang bài tiếp.",
+    lessonQuiz: "Kiểm tra nhanh · {0} câu", upNext: "Bài tiếp theo: {0}",
+    gotItNext: "✓ Đã hiểu — sang bài tiếp →", goNext: "Sang bài tiếp →", gotItFinish: "✓ Đã hiểu — hoàn thành lộ trình", finishPath: "Đến trang ôn tập →",
+    unmarkLearned: "Bỏ đánh dấu đã học",
+    sectionLength: "{0} bài · khoảng {1} phút học", sectionHint: "Mẹo: bấm vào tiêu đề từng bài để mở nội dung. Cuối mỗi bài có nút kiểm tra và sang bài tiếp.",
+    sectionStart: "Bắt đầu phần này", sectionContinue: "Học tiếp: {0}", sectionReview: "Ôn lại phần này (quiz 10 câu)",
+    reviewNewTitle: "Bạn chưa học bài nào", reviewNewLead: "Ôn tập hiệu quả nhất sau khi đã đọc bài. Hãy bắt đầu từ bài 1 — mỗi bài chỉ vài phút.",
+  };
+}
+
+function studyEn() {
+  return {
+    studyActions: "Study this topic", bookmark: "Review later", bookmarked: "★ Review later",
+    topicCards: "Flashcards ({0})", sectionQuiz: "Quiz this section", learnedCount: "{0}/{1} learned",
+    recallOn: "Hide answers", recallOff: "Show tables", recallHintOff: "Mask table details so you can recall them before looking",
+    recallHintOn: "Click (or press Enter on) a masked cell to reveal it",
+    hubTitle: "Study & review", 
+    reviewDue: "Review {0} due cards", openReview: "Open review page →",
+    statLearned: "Topics learned", statDue: "Cards due", statMastered: "Cards mastered (≥21 days)", statStreak: "Day streak",
+    statAccuracy: "Quiz accuracy", 
+    reviewTitle: "Review", reviewLead: "Spaced-repetition flashcards and multiple-choice questions generated from the handbook's comparison tables and summaries. Progress is saved in this browser.",
+    builderTitle: "Start a session", modeLabel: "Mode", modeCards: "Flashcards", modeQuiz: "Quiz",
+    scopeLabel: "Scope", scopeAll: "Everything", scopeBookmarked: "Topics to review", scopeLearned: "Learned topics",
+    scopeWrong: "Previously missed", scopeDomains: "By domain", scopeSections: "By section", countLabel: "Items",
+    dueOnly: "Due cards only", start: "Start", availableItems: "{0} items available",
+    heatTitle: "Activity", heatCell: "{0}: {1} reviews", heatSummary: "{0} active days in the last {1} weeks", less: "Less", more: "More",
+    masteryTitle: "Progress by section", masteryMeta: "{0}/{1} topics · {2}/{3} cards studied",
+    weakTopics: "Weak topics", missCount: "{0} misses", drillWrong: "Drill {0} missed questions", emptyWrong: "No missed questions yet. Take a quiz to find weak spots.",
+    bookmarkList: "Topics to review", emptyBookmarks: "Press “Review later” at the end of a topic to add it here.", reviewBookmarks: "Flashcards for these topics",
+    backup: "Back up progress", storageNote: "Progress is stored only in this browser. Export a file to move it to another device.",
+    exportBtn: "Export", importBtn: "Import", resetBtn: "Reset progress", resetConfirm: "Erase all study and review progress? This cannot be undone.",
+    importOk: "Progress imported.", importFail: "Could not import file: {0}",
+    progressOf: "{0}/{1}", exit: "End", showAnswer: "Show answer", gradePrompt: "How well did you remember?",
+    gradeAgain: "Again", gradeHard: "Hard", gradeGood: "Good", gradeEasy: "Easy", openInNotes: "Open in handbook",
+    cardKeys: "Keys: Space flips · 1–4 grades", quizKeys: "Keys: 1–4 answers · Enter next",
+    practiceAhead: "Nothing due or new — practicing upcoming cards early.", summarySource: "Summary",
+    qKey: "Which item matches this description?", qKeyLabelled: "Which {0} matches this description?", qColumn: "Which option does this describe?", qNeed: "Which solution best fits this requirement?", qScenario: "Which option fits this scenario?", qScenarioLabelled: "Which {0} fits this scenario?", whyTitle: "Why?",
+    choices: "Answer choices", correct: "Correct!", incorrect: "Not quite — answer: {0}", next: "Next", finish: "See results",
+    resultScore: "{0}/{1} correct", perfectScore: "Perfect score!", missedList: "Missed this session",
+    retryMissed: "Retry {0} missed", cardsDone: "Reviewed {0} cards", newSession: "New session", backHub: "Back to review",
+    emptySession: "Nothing to study in this scope.",
+    // Learning path & onboarding
+    stageLabel: "Stage {0}: {1}",
+    stage_foundation: "Foundations", stage_foundation_goal: "AWS global infrastructure, access management with IAM, EC2 servers and EBS/EFS disks.",
+    stage_scale: "Scalable apps", stage_scale_goal: "Load balancing, auto scaling, relational databases, caching and DNS with Route 53.",
+    stage_storage: "Storage & delivery", stage_storage_goal: "Amazon S3, content delivery with CloudFront and other storage and data-transfer services.",
+    stage_network: "Networking & security", stage_network_goal: "VPC design, hybrid connectivity, KMS encryption, threat detection and multi-account governance.",
+    stage_modern: "Modern architectures", stage_modern_goal: "Queues and events, containers, serverless and purpose-built databases.",
+    stage_ops: "Operations & exam readiness", stage_ops_goal: "Monitoring, analytics, ML, disaster recovery, Well-Architected and cost optimisation.",
+    howtoTitle: "How to study in 4 steps",
+    howto_read_title: "Read one short lesson", howto_read_desc: "Each lesson takes 2–10 minutes. Click a lesson title to open it; read the tables and diagrams.",
+    howto_check_title: "Check yourself right away", howto_check_desc: "Answer 5 quick questions at the end. Mistakes are fine — read the “Why?” panel.",
+    howto_next_title: "Press “Got it — next lesson”", howto_next_desc: "The lesson is marked learned and the next one opens automatically.",
+    howto_review_title: "Review a little every day", howto_review_desc: "Flashcards come back right before you would forget. Only learned lessons are reviewed.",
+    heroNewEyebrow: "Start here", heroNewTitle: "Learn AWS SAA-C03 from zero",
+    heroNewLead: "{0} short lessons in {1} stages, from basics to advanced. Two or three lessons a day is enough.",
+    heroNewNote: "No account needed. Progress is saved in this browser.",
+    startLesson: "Start lesson {0}", continueLesson: "Study lesson {0}", lessonMeta: "{0} · about {1} min of study",
+    heroNextEyebrow: "Next lesson · {0}", lessonMetaNumbered: "Lesson {0}/{1} · {2} · about {3} min of study",
+    heroDoneEyebrow: "Path complete", heroDoneTitle: "You finished all {0} lessons!", heroDoneLead: "Now make it stick: quiz each section and drill the questions you missed.",
+    quizLearned: "Quiz learned lessons ({0} questions)", dailyGoal: "Today's goal", dailyGoalValue: "{0}/{1} lessons", pathProgress: "Path progress",
+    stageDone: "Completed", stageCurrent: "In progress", stageTodo: "Not started", stageMeta: "{0}/{1} lessons · about {2} min",
+    roadmapTitle: "Learning path", roadmapLead: "{0} stages · {1} lessons · about {2} hours of study. Follow the order so each topic builds on the last.",
+    browseTitle: "Browse by service", browseLead: "Know what you need? Jump straight to a service.",
+    lessonNumber: "Lesson {0}/{1}", readingTime: "about {0} min of study",
+    lessonPromptQuiz: "Finished reading? Check yourself before moving on.", lessonPrompt: "Finished reading? Mark it and move on.",
+    lessonQuiz: "Quick check · {0} questions", upNext: "Up next: {0}",
+    gotItNext: "✓ Got it — next lesson →", goNext: "Next lesson →", gotItFinish: "✓ Got it — finish the path", finishPath: "Go to review →",
+    unmarkLearned: "Unmark as learned",
+    sectionLength: "{0} lessons · about {1} min of study", sectionHint: "Tip: click a lesson title to open it. Each lesson ends with a quick check and a next-lesson button.",
+    sectionStart: "Start this section", sectionContinue: "Continue: {0}", sectionReview: "Review this section (10-question quiz)",
+    reviewNewTitle: "You haven't studied any lessons yet", reviewNewLead: "Review works best after reading. Start with lesson 1 — each one takes just a few minutes.",
+  };
+}
+
+/** Never throws: a missing message (e.g. stale cached module) falls back to English, then to the key. */
 export function translate(language, key, ...values) {
-  return messages[language][key].replace(/\{(\d+)\}/g, (_, index) => values[index]);
+  const template = messages[language]?.[key] ?? messages.en[key];
+  if (template === undefined) {
+    console.warn(`[i18n] Missing message "${key}"`);
+    return key;
+  }
+  return template.replace(/\{(\d+)\}/g, (_, index) => values[index]);
 }
 
 export const t = (key, ...values) => translate(document.documentElement.lang, key, ...values);

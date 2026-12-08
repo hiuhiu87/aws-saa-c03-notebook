@@ -2,6 +2,13 @@ import { SECTIONS } from "./catalog.mjs";
 import { route, setTocOpen, toggleSectionTopics } from "./navigation.mjs";
 import { toggleSearchPanel, closeSearch, clearSearch } from "./search.mjs";
 import { t } from "./i18n.mjs";
+import { initProgress, paintCardProgress } from "./progress.mjs";
+import { initReview } from "./review.mjs";
+import { initRecall } from "./recall.mjs";
+import { initGlossary } from "./glossary.mjs";
+import { initTheme } from "./theme.mjs";
+import { initShortcuts } from "./shortcuts.mjs";
+import { initPwa } from "./pwa.mjs";
 const DOMAINS = ["all", "security", "compute", "storage", "database", "network", "ops"].map(id => ({ id, label: t(`domain_${id}`) }));
 let activeDomain="all";
 function renderDomainFilters(){
@@ -30,6 +37,7 @@ function renderCards(){
     card.type="button";
     card.className="card";
     card.setAttribute("data-domain",s.domain);
+    card.dataset.hash=s.hash;
     card.onclick=()=>{location.hash="#/"+s.hash;};
     card.innerHTML=`<div>
       <div class="card-top"><img class="service-icon" src="${s.icon}" alt="" width="44" height="44" decoding="async"><span class="card-domain">${s.domainLabel}</span></div>
@@ -39,6 +47,7 @@ function renderCards(){
     <div class="card-foot"><span>${t("topics",count)}</span></div>`;
     c.appendChild(card);
   });
+  paintCardProgress();
 }
 
 
@@ -58,6 +67,13 @@ for (const button of document.querySelectorAll(".expand-btn")) button.onclick = 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && !document.getElementById("tocPanel").hidden) { setTocOpen(false); document.getElementById("tocBtn").focus(); }
 });
+initTheme();
 renderDomainFilters();
+initRecall();
+initReview();
+initProgress();
 route();
 renderCards();
+initGlossary();
+initShortcuts();
+initPwa();

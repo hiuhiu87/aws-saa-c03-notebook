@@ -16,3 +16,12 @@
 !/public/assets/icons/
 /public/assets/icons/*
 !/public/assets/icons/*.svg
+!/tests/
+/tests/*
+!/tests/*.test.mjs
+!/scripts/
+/scripts/*
+!/scripts/*.mjs
+!/public/sw.js
+!/public/manifest.webmanifest
+!/public/assets/icons/*.png

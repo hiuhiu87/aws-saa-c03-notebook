@@ -1,0 +1,16 @@
+{
+  "name": "AWS SAA-C03 Notebook",
+  "short_name": "SAA-C03",
+  "description": "Learn and review for AWS Solutions Architect Associate (SAA-C03): lessons, flashcards, quizzes and practice exams.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F8FB",
+  "theme_color": "#0F172A",
+  "icons": [
+    { "src": "/assets/icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

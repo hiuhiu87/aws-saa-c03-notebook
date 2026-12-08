@@ -6,7 +6,7 @@ function getStudySearchSources(){
     const blocks=new Map(),headings=new Map(),headingItems=new Map();
     const nodes=document.getElementById(section.el).querySelectorAll(".content .t-title,.content :is(h1,h2,h3,h4,h5,h6,p,li,tr,pre,dt,dd)");
     for(const element of nodes){
-      if(element.parentElement.closest("p,li,tr,pre,dt,dd"))continue;
+      if(element.parentElement.closest("p,li,tr,pre,dt,dd")||element.closest(".lesson-foot"))continue; // skip study UI, not notebook content
       const isTitle=element.classList.contains("t-title"),isHeading=/^H[1-6]$/.test(element.tagName);
       if(isHeading&&element.querySelector("p,div,pre,table,ul,ol,blockquote,details,h1,h2,h3,h4,h5,h6"))continue;
       const topic=element.closest("details"),owner=topic||element;

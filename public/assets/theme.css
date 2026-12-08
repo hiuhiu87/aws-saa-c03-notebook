@@ -1,0 +1,94 @@
+/* Dark theme. Activated by <html data-theme="dark"> (set by theme.mjs before first paint). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-subtle: #1A2333;
+  --surface-hover: #1E293B;
+  --text: #F1F5F9;
+  --ink-body: #D5DEEA;
+  --muted: #A7B4C6;
+  --subtle: #94A3B8;
+  --border: #263247;
+  --border-strong: #354459;
+  --blue: #60A5FA;
+  --blue-hover: #93C5FD;
+  --blue-soft: #172A45;
+  --blue-border: #1E3A5F;
+  --teal: #5EEAD4;
+  --teal-soft: #0F2A2A;
+  --amber: #FBBF24;
+  --amber-soft: #2A2112;
+  --code-bg: #1A2333;
+  --mark-bg: #854D0E;
+  --mark-ink: #FEF9C3;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.5), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --tone-again: #F87171;
+  --tone-again-soft: #2A1517;
+  --tone-hard: #FBBF24;
+  --tone-hard-soft: #2A2112;
+  --tone-good: #34D399;
+  --tone-good-soft: #0F2A22;
+  --tone-easy: #93C5FD;
+  --tone-easy-soft: #172A45;
+  --heat-0: #1A2333;
+  --heat-1: #1E3A8A;
+  --heat-2: #2563EB;
+  --heat-3: #60A5FA;
+  --heat-4: #BFDBFE;
+}
+
+/* Hard-coded light colours in site.css / study.css */
+[data-theme="dark"] header.top { background: rgba(11, 17, 32, 0.92); }
+[data-theme="dark"] :is(.home-head h1, .block-head h2, .section > h1, .sec-title, details.topic > summary, .review-head h1, .card-front, .session-done h2) { color: var(--text); }
+[data-theme="dark"] :is(.card:hover, .search-topic-card:hover) { border-color: var(--blue-border); }
+[data-theme="dark"] details.topic[open] { border-color: var(--border-strong); }
+[data-theme="dark"] details.topic[open] > summary { background: var(--surface-subtle); }
+[data-theme="dark"] :is(.search-result:hover, .search-sublist, .search-subitem:hover) { background: var(--surface-hover); }
+[data-theme="dark"] .search-group > h3 { background: rgba(17, 24, 39, 0.94); }
+[data-theme="dark"] .search-skeleton { background: linear-gradient(100deg, #1A2333 30%, #243045 50%, #1A2333 70%); }
+
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body :is(h3, strong, pre, :not(pre) > code, table th, table tr td:first-child) { color: var(--text); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body h3 { border-bottom-color: var(--border); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body :is(h5, .purpose strong) { color: var(--blue); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body .purpose { color: var(--ink-body); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body .lead-in { color: var(--muted); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body li::marker { color: var(--subtle); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body :is(.definition, pre) { background: var(--surface-subtle); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body pre { border-left-color: var(--border-strong); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body blockquote { color: #99F6E4; }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body blockquote.caution { color: #FDE68A; }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .body table tbody tr:hover td { background: var(--surface-hover); }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .recap { border-color: #134E4A; }
+[data-theme="dark"] .content[data-content-format="refactored-v2"] .recap p { color: #99F6E4; }
+/* AWS service icons are dark-on-transparent in places; a light chip keeps them legible. */
+[data-theme="dark"] .service-icon { background: #F8FAFC; border-radius: 8px; padding: 2px; }
+
+/* Study layer: buttons that use --text as a fill need dark ink once --text turns light. */
+[data-theme="dark"] :is(.study-btn.primary, .recall-btn[aria-pressed="true"], .seg input:checked + span, .domain-chip[aria-pressed="true"]) { color: var(--bg); }
+[data-theme="dark"] :is(.study-btn.primary:hover, .recall-btn[aria-pressed="true"]:hover) { background: #CBD5E1; border-color: #CBD5E1; }
+[data-theme="dark"] :is(.study-chip.danger, .grade-btn.tone-again) { border-color: #7F1D1D; }
+[data-theme="dark"] :is(.mark-btn[aria-pressed="true"], .grade-btn.tone-hard, .callout) { border-color: #78350F; }
+[data-theme="dark"] :is(.card.is-complete, .section-pill.is-done, .grade-btn.tone-good) { border-color: #065F46; }
+[data-theme="dark"] .learn-btn[aria-pressed="true"]:hover { background: #134E3A; }
+[data-theme="dark"] .mark-btn[aria-pressed="true"]:hover { background: #3A2E12; }
+[data-theme="dark"] .hub-link:hover { background: var(--blue-border); }
+[data-theme="dark"] body.recall-mode .section.active .study-table tbody td:not(:first-child):not(.revealed) {
+  background: repeating-linear-gradient(135deg, var(--surface-subtle) 0 8px, #222C3D 8px 16px);
+}
+[data-theme="dark"] .hero { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8); outline: 1px solid var(--border); }
+[data-theme="dark"] :is(.flashcard, .quiz-card) { box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7); }
+
+/* ---- Theme toggle button (topbar) ---- */
+.theme-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; flex-shrink: 0;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.theme-btn:hover { color: var(--text); border-color: var(--border-strong); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .icon-sun { display: none; }
+[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+[data-theme="dark"] .theme-btn .icon-moon { display: none; }

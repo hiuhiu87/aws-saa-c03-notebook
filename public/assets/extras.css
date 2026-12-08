@@ -1,0 +1,127 @@
+/* Glossary tooltips, mock exam, notes, revisits and the shortcuts dialog. Uses tokens from site.css/study.css. */
+
+/* ---- Glossary terms ---- */
+.term {
+  all: unset;
+  cursor: help;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted var(--subtle);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.term:hover, .term[aria-expanded="true"] { text-decoration-color: var(--blue); text-decoration-style: solid; }
+.term:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+.term-tip {
+  position: fixed;
+  z-index: 200;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-body);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+.term-tip[hidden] { display: none; }
+.term-tip strong { display: block; margin-bottom: 2px; color: var(--text); font-size: 13.5px; }
+
+/* ---- Lesson notes ---- */
+.lesson-note { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 10px; }
+.lesson-note > summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); }
+.lesson-note[open] > summary { margin-bottom: 8px; }
+.note-status { margin-left: 6px; font-weight: 500; color: var(--tone-good); font-size: 13px; }
+.note-input {
+  width: 100%;
+  min-height: 84px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-body);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.note-input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.note-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
+.notes-list li { display: grid; gap: 2px; }
+
+/* ---- Revisits on home ---- */
+.revisit { margin: 0 0 28px; }
+.revisit-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.revisit-list li {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
+}
+.revisit-copy { display: grid; gap: 2px; min-width: 0; }
+.revisit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---- Mock exam ---- */
+.exam-panel .study-btn { margin: 4px 0 14px; }
+.exam-history { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.exam-history strong { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
+.exam-history .tone-good strong { color: var(--tone-good); }
+.exam-history .tone-again strong { color: var(--tone-again); }
+.exam-head { grid-template-columns: 1fr auto auto; }
+.exam-clock { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.exam-clock.is-low { color: var(--tone-again); }
+.exam-q { margin: 0 0 16px; font-size: 17px; line-height: 1.6; color: var(--text); white-space: pre-line; }
+.option-btn.is-selected { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+.exam-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0; }
+.study-chip.is-on { background: var(--tone-hard-soft); border-color: var(--tone-hard); color: var(--tone-hard); }
+.exam-grid-panel > summary { cursor: pointer; font-weight: 600; }
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; margin: 12px 0 14px; }
+.grid-q {
+  position: relative; min-height: 38px; border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--surface); color: var(--muted); font: inherit; font-size: 13.5px; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.grid-q.is-answered { background: var(--blue-soft); border-color: var(--blue-border); color: var(--text); }
+.grid-q.is-flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--tone-hard); }
+.grid-q.is-current { outline: 2px solid var(--blue); outline-offset: 1px; }
+.exam-score { text-align: center; }
+.exam-badge {
+  display: inline-block; margin: 0 0 6px; padding: 3px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; letter-spacing: 0.08em;
+}
+.exam-score.is-pass .exam-badge { background: var(--tone-good-soft); color: var(--tone-good); }
+.exam-score.is-fail .exam-badge { background: var(--tone-again-soft); color: var(--tone-again); }
+.exam-big { margin: 0 0 6px; font-family: var(--font-heading); font-size: 30px; font-weight: 800; color: var(--text); }
+.exam-domains { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.exam-domains li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.exam-domains .progress { grid-column: 1 / -1; }
+.exam-domain-name { font-weight: 600; color: var(--text); }
+.exam-domain-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+.exam-wrong > summary { cursor: pointer; font-weight: 600; }
+.exam-wrong ol { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 16px; }
+.exam-wrong p { margin: 0 0 4px; }
+.exam-wrong .tone-good { color: var(--tone-good); font-weight: 600; }
+.exam-wrong .tone-again { color: var(--tone-again); }
+.exam-why { color: var(--muted); font-size: 14.5px; }
+
+/* ---- Shortcuts dialog ---- */
+.shortcuts-dialog {
+  max-width: min(440px, calc(100vw - 32px)); padding: 20px 22px; border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg); background: var(--surface); color: var(--ink-body); box-shadow: var(--shadow-md);
+}
+.shortcuts-dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+.shortcuts-dialog h2 { margin: 0 0 12px; font-size: 18px; color: var(--text); }
+.shortcuts-dialog dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 16px; }
+.shortcuts-dialog dt { text-align: right; }
+.shortcuts-dialog dd { margin: 0; }
+.shortcuts-dialog kbd, .keys-hint kbd {
+  display: inline-block; min-width: 1.6em; padding: 1px 6px; border: 1px solid var(--border-strong); border-bottom-width: 2px;
+  border-radius: 5px; background: var(--surface-subtle); font-family: var(--font-mono); font-size: 12.5px; text-align: center; color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .exam-head { grid-template-columns: 1fr auto; }
+  .exam-head .study-chip { grid-column: 1 / -1; justify-self: start; }
+  .exam-q { font-size: 16px; }
+  .exam-nav .study-btn { flex: 1 1 40%; }
+}
+.quiz-card.no-anim { animation: none; }
